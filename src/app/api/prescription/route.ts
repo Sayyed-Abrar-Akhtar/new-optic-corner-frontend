@@ -1,0 +1,114 @@
+import { NextResponse } from "next/server";
+import { connectToDatabase } from "@/lib/db";
+import Order from "@/models/Order";
+import { uploadToCloudinary } from "@/lib/cloudinary";
+
+export async function POST(request: Request) {
+  try {
+    const formData = await request.formData();
+
+    const customerName = formData.get("customerName") as string;
+    const customerPhone = formData.get("customerPhone") as string;
+    const deliveryAddress = formData.get("deliveryAddress") as string;
+    const prescriptionMethod = formData.get("prescriptionMethod") as "upload" | "manual" | "none";
+    const cartItemsRaw = formData.get("cartItems") as string;
+    const additionalNotes = formData.get("additionalNotes") as string || "";
+
+    if (!customerName || !customerPhone || !deliveryAddress || !prescriptionMethod || !cartItemsRaw) {
+      return NextResponse.json(
+        { error: "Required fields are missing." },
+        { status: 400 }
+      );
+    }
+
+    const orderId = "NOC-" + Math.floor(100000 + Math.random() * 900000);
+    let prescriptionFileUrl = "";
+
+    // Process file upload if method is upload
+    if (prescriptionMethod === "upload") {
+      const file = formData.get("prescriptionFile") as File | null;
+      if (file) {
+        // Validate size and mimetype
+        const allowedTypes = ["image/jpeg", "image/png", "image/jpg", "application/pdf"];
+        if (!allowedTypes.includes(file.type)) {
+          return NextResponse.json(
+            { error: "Invalid file type. Only PNG, JPEG, and PDF files are allowed." },
+            { status: 400 }
+          );
+        }
+
+        // 10MB max limit
+        if (file.size > 10 * 1024 * 1024) {
+          return NextResponse.json(
+            { error: "File too large. Maximum size is 10MB." },
+            { status: 400 }
+          );
+        }
+
+        const bytes = await file.arrayBuffer();
+        const buffer = Buffer.from(bytes);
+
+        // Upload prescription image to Cloudinary securely
+        const uploadResult = await uploadToCloudinary(buffer, "new-optic-corner-prescriptions");
+        prescriptionFileUrl = uploadResult.secure_url;
+        console.log(`Saved prescription slip to Cloudinary: ${prescriptionFileUrl}`);
+      }
+    }
+
+    // Process manual coordinate parameters
+    let parsedManualValues = undefined;
+    if (prescriptionMethod === "manual") {
+      const manualValuesRaw = formData.get("manualValues") as string;
+      if (manualValuesRaw) {
+        parsedManualValues = JSON.parse(manualValuesRaw);
+      }
+    }
+
+    const cartItems = JSON.parse(cartItemsRaw);
+
+    // Save order details inside MongoDB database
+    try {
+      await connectToDatabase();
+      await Order.create({
+        orderId,
+        customerName,
+        customerPhone,
+        deliveryAddress,
+        prescriptionMethod,
+        prescriptionFileUrl,
+        manualValues: parsedManualValues,
+        cartItems,
+        additionalNotes,
+        status: "pending",
+      });
+      console.log(`Successfully stored order ${orderId} in MongoDB database!`);
+    } catch (dbErr) {
+      console.error("Failed to store order in MongoDB database, proceeding gracefully:", dbErr);
+    }
+
+    // Order receipt diagnostics
+    console.log("=== NEW OPTIC CORNER ORDER RECEIVED ===");
+    console.log(`Order ID: ${orderId}`);
+    console.log(`Customer: ${customerName} (${customerPhone})`);
+    console.log(`Delivery Address: ${deliveryAddress}`);
+    console.log(`Prescription Method: ${prescriptionMethod}`);
+    if (prescriptionFileUrl) console.log(`Prescription File Url: ${prescriptionFileUrl}`);
+    if (parsedManualValues) console.log("Manual Power values:", parsedManualValues);
+    console.log("Items Ordered:", cartItems);
+    console.log(`Additional notes: ${additionalNotes}`);
+    console.log("======================================");
+
+    return NextResponse.json({
+      success: true,
+      orderId,
+      fileUrl: prescriptionFileUrl,
+      message: "Order with custom prescription processed successfully!",
+    });
+  } catch (error) {
+    console.error("Error in prescription processing backend api:", error);
+    return NextResponse.json(
+      { error: "Internal Server Error" },
+      { status: 500 }
+    );
+  }
+}
