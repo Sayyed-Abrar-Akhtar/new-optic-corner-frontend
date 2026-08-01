@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { Trash2, PhoneCall, Plus, Minus, FileText, Upload, CheckCircle2, ChevronRight, Eye } from "lucide-react";
+import { Trash2, PhoneCall, Plus, Minus, FileText, Upload, CheckCircle2, ChevronRight, Eye, ShieldAlert } from "lucide-react";
 import { CartItem } from "@/types";
 
 // Isolated helper outside the component to keep React hooks purity check 100% happy
@@ -24,6 +24,7 @@ export default function CartPage() {
   const [prescriptionFileName, setPrescriptionFileName] = useState("");
   const [isUploading, setIsUploading] = useState(false);
   const [uploadSuccessMessage, setUploadSuccessMessage] = useState("");
+  const [checkoutError, setCheckoutError] = useState("");
 
   // Manual values state typed as a robust string record to prevent any typescript and render warnings
   const [manualValues, setManualValues] = useState<Record<string, string>>({
@@ -129,10 +130,13 @@ export default function CartPage() {
     }
 
     setIsUploading(true);
+    setCheckoutError("");
+    setUploadSuccessMessage("");
 
     let uploadedFileUrl = "";
     // Default fallback order ID
     let serverOrderId = getFallbackOrderId();
+    let checkoutSuccessful = false;
 
     // Call API Route to process form & prescription uploads
     try {
@@ -150,7 +154,10 @@ export default function CartPage() {
         formData.append("manualValues", JSON.stringify(manualValues));
       }
 
-      const response = await fetch("/api/prescription", {
+      const baseUrl = process.env.NEXT_PUBLIC_API_URL || "";
+      const apiUrl = baseUrl ? `${baseUrl.replace(/\/$/, "")}/api/prescription` : "/api/prescription";
+
+      const response = await fetch(apiUrl, {
         method: "POST",
         body: formData,
       });
@@ -160,11 +167,29 @@ export default function CartPage() {
         serverOrderId = resData.orderId || serverOrderId;
         uploadedFileUrl = resData.fileUrl || "";
         setUploadSuccessMessage("Prescription form uploaded and processed securely!");
+        checkoutSuccessful = true;
+      } else {
+        let errorText = "";
+        try {
+          const resData = await response.json();
+          errorText = resData.error || `Server error (${response.status})`;
+        } catch {
+          errorText = `HTTP error ${response.status}`;
+        }
+        setCheckoutError(errorText);
+        alert(`Checkout Error: ${errorText}`);
       }
     } catch (err) {
       console.error("Failed to post to backend API:", err);
+      const errorMsg = "Network error. Failed to reach the server. Please check your internet connection and try again.";
+      setCheckoutError(errorMsg);
+      alert(errorMsg);
     } finally {
       setIsUploading(false);
+    }
+
+    if (!checkoutSuccessful) {
+      return;
     }
 
     // Generate neat text receipt for WhatsApp checkout
@@ -509,6 +534,14 @@ export default function CartPage() {
               <div className="bg-emerald-50/50 border border-emerald-500 text-emerald-800 dark:bg-slate-900/40 dark:text-emerald-400 p-3 rounded-lg text-[11px] font-bold flex items-center space-x-1.5">
                 <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
                 <span>{uploadSuccessMessage}</span>
+              </div>
+            )}
+
+            {/* Error message if failed */}
+            {checkoutError && (
+              <div className="bg-rose-50/50 border border-rose-500 text-rose-800 dark:bg-slate-900/40 dark:text-rose-400 p-3 rounded-lg text-[11px] font-bold flex items-center space-x-1.5">
+                <ShieldAlert className="w-4 h-4 text-rose-500 shrink-0" />
+                <span>{checkoutError}</span>
               </div>
             )}
 
