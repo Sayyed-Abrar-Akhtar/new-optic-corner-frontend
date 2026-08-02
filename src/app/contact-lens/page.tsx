@@ -110,52 +110,58 @@ export default function ContactLensPage() {
       </div>
 
       {/* Products Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-        {filteredProducts.map((prod) => (
-          <div
-            key={prod.id}
-            className="bg-white dark:bg-slate-900 rounded-2xl border border-gray-100 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col justify-between group"
-          >
-            <div className="p-6 space-y-4">
-              <div className="bg-slate-100 dark:bg-slate-800 rounded-xl aspect-square flex items-center justify-center relative overflow-hidden group-hover:bg-slate-200 dark:group-hover:bg-slate-750 transition-colors">
-                <span className="text-8xl select-none group-hover:scale-110 transition-transform duration-300">
-                  {prod.image}
-                </span>
-                {prod.tag && (
-                  <span className="absolute top-3 left-3 bg-indigo-600 text-white font-bold text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full shadow-sm">
-                    {prod.tag}
+      {filteredProducts.length === 0 ? (
+        <div className="text-center py-12 bg-white dark:bg-slate-900 rounded-2xl border border-gray-100 dark:border-slate-800 shadow-sm">
+          <p className="text-slate-500 font-medium">No contact lenses found matching this duration.</p>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          {filteredProducts.map((prod) => (
+            <div
+              key={prod.id}
+              className="bg-white dark:bg-slate-900 rounded-2xl border border-gray-100 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col justify-between group"
+            >
+              <div className="p-6 space-y-4">
+                <div className="bg-slate-100 dark:bg-slate-800 rounded-xl aspect-square flex items-center justify-center relative overflow-hidden group-hover:bg-slate-200 dark:group-hover:bg-slate-750 transition-colors">
+                  <span className="text-8xl select-none group-hover:scale-110 transition-transform duration-300">
+                    {prod.image}
                   </span>
-                )}
-                <span className="absolute bottom-3 right-3 bg-slate-900/60 text-white text-[10px] font-bold px-2 py-0.5 rounded-md backdrop-blur-xs">
-                  {prod.duration}
-                </span>
+                  {prod.tag && (
+                    <span className="absolute top-3 left-3 bg-indigo-600 text-white font-bold text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full shadow-sm">
+                      {prod.tag}
+                    </span>
+                  )}
+                  <span className="absolute bottom-3 right-3 bg-slate-900/60 text-white text-[10px] font-bold px-2 py-0.5 rounded-md backdrop-blur-xs">
+                    {prod.duration}
+                  </span>
+                </div>
+                <div className="space-y-1">
+                  <h3 className="font-extrabold text-lg text-slate-950 dark:text-slate-50 group-hover:text-blue-600 transition-colors">
+                    {prod.name}
+                  </h3>
+                  <p className="text-xs text-slate-500 leading-relaxed line-clamp-2">
+                    {prod.desc}
+                  </p>
+                </div>
               </div>
-              <div className="space-y-1">
-                <h3 className="font-extrabold text-lg text-slate-950 dark:text-slate-50 group-hover:text-blue-600 transition-colors">
-                  {prod.name}
-                </h3>
-                <p className="text-xs text-slate-500 leading-relaxed line-clamp-2">
-                  {prod.desc}
-                </p>
+              <div className="px-6 pb-6 pt-3 border-t border-gray-50 dark:border-slate-850 flex items-center justify-between">
+                <div>
+                  <span className="text-xs text-slate-400 font-medium">Price</span>
+                  <p className="font-extrabold text-blue-600 dark:text-blue-400 text-base">
+                    रु {prod.price.toLocaleString()}
+                  </p>
+                </div>
+                <button
+                  onClick={() => addToCart(prod)}
+                  className="bg-slate-900 hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 text-white font-bold text-xs py-2.5 px-4 rounded-xl transition-colors cursor-pointer"
+                >
+                  Add to Cart
+                </button>
               </div>
             </div>
-            <div className="px-6 pb-6 pt-3 border-t border-gray-50 dark:border-slate-850 flex items-center justify-between">
-              <div>
-                <span className="text-xs text-slate-400 font-medium">Price</span>
-                <p className="font-extrabold text-blue-600 dark:text-blue-400 text-base">
-                  रु {prod.price.toLocaleString()}
-                </p>
-              </div>
-              <button
-                onClick={() => addToCart(prod)}
-                className="bg-slate-900 hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 text-white font-bold text-xs py-2.5 px-4 rounded-xl transition-colors cursor-pointer"
-              >
-                Add to Cart
-              </button>
-            </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      )}
 
       {/* Safety info cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
