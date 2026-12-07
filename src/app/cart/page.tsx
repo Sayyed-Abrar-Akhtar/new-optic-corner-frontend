@@ -156,10 +156,8 @@ export default function CartPage() {
         formData.append("manualValues", JSON.stringify(manualValues));
       }
 
-      const baseUrl = process.env.NEXT_PUBLIC_API_URL || "";
-      const apiUrl = baseUrl ? `${baseUrl.replace(/\/$/, "")}/api/prescription` : "/api/prescription";
-
-      const response = await fetch(apiUrl, {
+      // Checkout is handled by this storefront server route.
+      const response = await fetch("/api/prescription", {
         method: "POST",
         body: formData,
       });
