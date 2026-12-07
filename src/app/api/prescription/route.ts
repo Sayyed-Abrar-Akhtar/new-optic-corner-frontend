@@ -16,11 +16,15 @@ export async function POST(request: Request) {
     const cartItemsRaw = formData.get("cartItems") as string;
     const additionalNotes = formData.get("additionalNotes") as string || "";
 
-    if (!customerName || !customerPhone || !deliveryAddress || !prescriptionMethod || !cartItemsRaw) {
+    if (!customerName || !customerPhone || !customerEmail || !deliveryAddress || !prescriptionMethod || !cartItemsRaw) {
       return NextResponse.json(
         { error: "Required fields are missing." },
         { status: 400 }
       );
+    }
+
+    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(customerEmail)) {
+      return NextResponse.json({ error: "Please provide a valid email address." }, { status: 400 });
     }
 
     const orderId = "NOC-" + Math.floor(100000 + Math.random() * 900000);
@@ -29,6 +33,7 @@ export async function POST(request: Request) {
     // Process file upload if method is upload
     if (prescriptionMethod === "upload") {
       const file = formData.get("prescriptionFile") as File | null;
+      if (!file) return NextResponse.json({ error: "Please attach your prescription file." }, { status: 400 });
       if (file) {
         // Validate size and mimetype
         const allowedTypes = ["image/jpeg", "image/png", "image/jpg", "application/pdf"];
@@ -67,6 +72,9 @@ export async function POST(request: Request) {
     }
 
     const cartItems = JSON.parse(cartItemsRaw);
+    if (!Array.isArray(cartItems) || cartItems.length === 0) {
+      return NextResponse.json({ error: "Your cart is empty or invalid." }, { status: 400 });
+    }
 
     // An order is successful only after MongoDB confirms persistence.
     await connectToDatabase();
