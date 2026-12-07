@@ -29,7 +29,9 @@ export async function POST(request: Request) {
     }
 
     const orderId = "NOC-" + randomUUID().replace(/-/g, "").slice(0, 12).toUpperCase();
-    let prescriptionFileUrl = "";
+    let prescriptionPublicId: string | undefined;
+    let prescriptionResourceType: string | undefined;
+    let prescriptionFormat: string | undefined;
 
     // Process file upload if method is upload
     if (prescriptionMethod === "upload") {
@@ -57,9 +59,11 @@ export async function POST(request: Request) {
         const buffer = Buffer.from(bytes);
 
         // Upload prescription image to Cloudinary securely
-        const uploadResult = await uploadToCloudinary(buffer, "new-optic-corner-prescriptions");
-        prescriptionFileUrl = uploadResult.secure_url;
-        console.log(`Saved prescription slip to Cloudinary: ${prescriptionFileUrl}`);
+        const uploadResult = await uploadToCloudinary(buffer, "new-optic-corner-prescriptions", { access: "authenticated" });
+        prescriptionPublicId = uploadResult.public_id;
+        prescriptionResourceType = uploadResult.resource_type;
+        prescriptionFormat = file.type === "application/pdf" ? "pdf" : file.type === "image/png" ? "png" : "jpg";
+        console.log(`Saved private prescription asset for order ${orderId}.`);
       }
     }
 
@@ -99,7 +103,9 @@ export async function POST(request: Request) {
       customerEmail: customerEmail || undefined,
       deliveryAddress,
       prescriptionMethod,
-      prescriptionFileUrl,
+      prescriptionPublicId,
+      prescriptionResourceType,
+      prescriptionFormat,
       manualValues: parsedManualValues,
       cartItems,
       additionalNotes,
@@ -124,7 +130,7 @@ export async function POST(request: Request) {
     console.log(`Customer: ${customerName} (${customerPhone})`);
     console.log(`Delivery Address: ${deliveryAddress}`);
     console.log(`Prescription Method: ${prescriptionMethod}`);
-    if (prescriptionFileUrl) console.log(`Prescription File Url: ${prescriptionFileUrl}`);
+    if (prescriptionPublicId) console.log("Prescription stored as an authenticated Cloudinary asset.");
     if (parsedManualValues) console.log("Manual Power values:", parsedManualValues);
     console.log("Items Ordered:", cartItems);
     console.log(`Additional notes: ${additionalNotes}`);
@@ -133,7 +139,6 @@ export async function POST(request: Request) {
     return NextResponse.json({
       success: true,
       orderId: savedOrder.orderId,
-      fileUrl: prescriptionFileUrl,
       message: "Order with custom prescription processed successfully!",
     });
   } catch (error) {
