@@ -5,11 +5,6 @@ import Link from "next/link";
 import { Trash2, PhoneCall, Plus, Minus, FileText, Upload, CheckCircle2, ChevronRight, Eye, ShieldAlert } from "lucide-react";
 import { CartItem } from "@/types";
 
-// Isolated helper outside the component to keep React hooks purity check 100% happy
-function getFallbackOrderId(): string {
-  return "NOC-" + Math.floor(100000 + Math.random() * 900000);
-}
-
 export default function CartPage() {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [customerName, setCustomerName] = useState("");
@@ -136,7 +131,7 @@ export default function CartPage() {
 
     let uploadedFileUrl = "";
     // Default fallback order ID
-    let serverOrderId = getFallbackOrderId();
+    let serverOrderId = "";
     let checkoutSuccessful = false;
 
     // Call API Route to process form & prescription uploads
