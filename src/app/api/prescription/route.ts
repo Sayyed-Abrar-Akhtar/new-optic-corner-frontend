@@ -73,8 +73,21 @@ export async function POST(request: Request) {
     }
 
     const cartItems = JSON.parse(cartItemsRaw);
-    if (!Array.isArray(cartItems) || cartItems.length === 0) {
+    if (!Array.isArray(cartItems) || cartItems.length === 0 || cartItems.length > 30) {
       return NextResponse.json({ error: "Your cart is empty or invalid." }, { status: 400 });
+    }
+    const validCart = cartItems.every((item) =>
+      item &&
+      typeof item.id === "string" && item.id.length <= 128 &&
+      typeof item.name === "string" && item.name.trim().length > 0 && item.name.length <= 160 &&
+      Number.isFinite(Number(item.price)) && Number(item.price) > 0 &&
+      Number.isInteger(Number(item.quantity)) && Number(item.quantity) > 0 && Number(item.quantity) <= 20
+    );
+    if (!validCart || !["upload", "manual", "none"].includes(prescriptionMethod)) {
+      return NextResponse.json({ error: "One or more order items are invalid." }, { status: 400 });
+    }
+    if (additionalNotes.length > 1000) {
+      return NextResponse.json({ error: "Additional notes are too long." }, { status: 400 });
     }
 
     // An order is successful only after MongoDB confirms persistence.
