@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { connectToDatabase } from "@/lib/db";
 import Order from "@/models/Order";
 import { uploadToCloudinary } from "@/lib/cloudinary";
-import { notifyAdminOfOrder } from "@/lib/notifications";
+import { notifyAdminOfOrder, sendCustomerOrderEmail } from "@/lib/notifications";
 
 export async function POST(request: Request) {
   try {
@@ -86,11 +86,15 @@ export async function POST(request: Request) {
     console.log(`Successfully stored order ${orderId} in MongoDB database!`);
 
     // Best-effort alert; a notification outage must not undo an order.
-    await notifyAdminOfOrder({
-      orderId, customerName, customerPhone, deliveryAddress,
-      itemCount: cartItems.reduce((sum: number, item: { quantity?: number }) => sum + (Number(item.quantity) || 1), 0),
-      total: cartItems.reduce((sum: number, item: { price?: number; quantity?: number }) => sum + (Number(item.price) || 0) * (Number(item.quantity) || 1), 0),
-    });
+    const orderTotal = cartItems.reduce((sum: number, item: { price?: number; quantity?: number }) => sum + (Number(item.price) || 0) * (Number(item.quantity) || 1), 0);
+    await Promise.all([
+      notifyAdminOfOrder({
+        orderId, customerName, customerPhone, deliveryAddress,
+        itemCount: cartItems.reduce((sum: number, item: { quantity?: number }) => sum + (Number(item.quantity) || 1), 0),
+        total: orderTotal,
+      }),
+      sendCustomerOrderEmail({ email: customerEmail, customerName, orderId, total: orderTotal }),
+    ]);
 
     // Order receipt diagnostics
     console.log("=== NEW OPTIC CORNER ORDER RECEIVED ===");
