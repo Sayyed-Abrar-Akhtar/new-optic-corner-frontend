@@ -14,6 +14,7 @@ export default function CartPage() {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [customerName, setCustomerName] = useState("");
   const [customerPhone, setCustomerPhone] = useState("");
+  const [customerEmail, setCustomerEmail] = useState("");
   const [deliveryAddress, setDeliveryAddress] = useState("");
 
   // Prescription selection states
@@ -124,8 +125,8 @@ export default function CartPage() {
 
   const handleCheckout = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!customerName || !customerPhone || !deliveryAddress) {
-      alert("Please fill out your name, contact phone and delivery address to checkout!");
+    if (!customerName || !customerPhone || !customerEmail || !deliveryAddress) {
+      alert("Please fill out your name, phone, email and delivery address to checkout!");
       return;
     }
 
@@ -143,6 +144,7 @@ export default function CartPage() {
       const formData = new FormData();
       formData.append("customerName", customerName);
       formData.append("customerPhone", customerPhone);
+      formData.append("customerEmail", customerEmail);
       formData.append("deliveryAddress", deliveryAddress);
       formData.append("prescriptionMethod", prescriptionMethod);
       formData.append("cartItems", JSON.stringify(cartItems));
@@ -497,6 +499,19 @@ export default function CartPage() {
                   placeholder="e.g. +977 9849146927"
                   value={customerPhone}
                   onChange={(e) => setCustomerPhone(e.target.value)}
+                  className="w-full bg-slate-50 dark:bg-slate-800 border border-gray-150 dark:border-slate-850 rounded-lg px-4.5 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all text-slate-800 dark:text-white"
+                />
+              </div>
+              <div>
+                <label className="block text-slate-500 font-bold mb-1.5 uppercase tracking-wide">
+                  Email Address *
+                </label>
+                <input
+                  type="email"
+                  required
+                  placeholder="you@example.com"
+                  value={customerEmail}
+                  onChange={(e) => setCustomerEmail(e.target.value)}
                   className="w-full bg-slate-50 dark:bg-slate-800 border border-gray-150 dark:border-slate-850 rounded-lg px-4.5 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all text-slate-800 dark:text-white"
                 />
               </div>
