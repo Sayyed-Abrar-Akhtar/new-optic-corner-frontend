@@ -4,7 +4,6 @@ import React from "react";
 import { useStoreProducts } from "@/lib/use-store-products";
 import { Sparkles, HelpCircle, ShieldCheck } from "lucide-react";
 import { Product, CartItem } from "@/types";
-import { useStoreProducts } from "@/lib/use-store-products";
 
 // Product catalog specific to Bluecut
 const bluecutCatalog: Product[] = [
