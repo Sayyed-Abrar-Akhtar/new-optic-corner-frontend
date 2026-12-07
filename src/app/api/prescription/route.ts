@@ -124,17 +124,8 @@ export async function POST(request: Request) {
       sendCustomerOrderEmail({ email: customerEmail, customerName, orderId, total: orderTotal }),
     ]);
 
-    // Order receipt diagnostics
-    console.log("=== NEW OPTIC CORNER ORDER RECEIVED ===");
-    console.log(`Order ID: ${orderId}`);
-    console.log(`Customer: ${customerName} (${customerPhone})`);
-    console.log(`Delivery Address: ${deliveryAddress}`);
-    console.log(`Prescription Method: ${prescriptionMethod}`);
-    if (prescriptionPublicId) console.log("Prescription stored as an authenticated Cloudinary asset.");
-    if (parsedManualValues) console.log("Manual Power values:", parsedManualValues);
-    console.log("Items Ordered:", cartItems);
-    console.log(`Additional notes: ${additionalNotes}`);
-    console.log("======================================");
+    // Avoid writing customer contact, address, cart or prescription data to application logs.
+    console.info("Order persisted successfully:", orderId);
 
     return NextResponse.json({
       success: true,
