@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { randomUUID } from "node:crypto";
 import { connectToDatabase } from "@/lib/db";
 import Order from "@/models/Order";
 import { uploadToCloudinary } from "@/lib/cloudinary";
@@ -27,7 +28,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Please provide a valid email address." }, { status: 400 });
     }
 
-    const orderId = "NOC-" + Math.floor(100000 + Math.random() * 900000);
+    const orderId = "NOC-" + randomUUID().replace(/-/g, "").slice(0, 12).toUpperCase();
     let prescriptionFileUrl = "";
 
     // Process file upload if method is upload
