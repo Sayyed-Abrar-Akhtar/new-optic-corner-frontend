@@ -23,7 +23,7 @@ export async function POST(request: Request) {
       );
     }
 
-    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(customerEmail)) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail)) {
       return NextResponse.json({ error: "Please provide a valid email address." }, { status: 400 });
     }
 
