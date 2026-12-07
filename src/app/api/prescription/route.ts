@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { connectToDatabase } from "@/lib/db";
 import Order from "@/models/Order";
 import { uploadToCloudinary } from "@/lib/cloudinary";
+import { notifyAdminOfOrder } from "@/lib/notifications";
 
 export async function POST(request: Request) {
   try {
@@ -9,6 +10,7 @@ export async function POST(request: Request) {
 
     const customerName = formData.get("customerName") as string;
     const customerPhone = formData.get("customerPhone") as string;
+    const customerEmail = formData.get("customerEmail") as string;
     const deliveryAddress = formData.get("deliveryAddress") as string;
     const prescriptionMethod = formData.get("prescriptionMethod") as "upload" | "manual" | "none";
     const cartItemsRaw = formData.get("cartItems") as string;
@@ -66,25 +68,29 @@ export async function POST(request: Request) {
 
     const cartItems = JSON.parse(cartItemsRaw);
 
-    // Save order details inside MongoDB database
-    try {
-      await connectToDatabase();
-      await Order.create({
-        orderId,
-        customerName,
-        customerPhone,
-        deliveryAddress,
-        prescriptionMethod,
-        prescriptionFileUrl,
-        manualValues: parsedManualValues,
-        cartItems,
-        additionalNotes,
-        status: "pending",
-      });
-      console.log(`Successfully stored order ${orderId} in MongoDB database!`);
-    } catch (dbErr) {
-      console.error("Failed to store order in MongoDB database, proceeding gracefully:", dbErr);
-    }
+    // An order is successful only after MongoDB confirms persistence.
+    await connectToDatabase();
+    const savedOrder = await Order.create({
+      orderId,
+      customerName,
+      customerPhone,
+      customerEmail: customerEmail || undefined,
+      deliveryAddress,
+      prescriptionMethod,
+      prescriptionFileUrl,
+      manualValues: parsedManualValues,
+      cartItems,
+      additionalNotes,
+      status: "pending",
+    });
+    console.log(`Successfully stored order ${orderId} in MongoDB database!`);
+
+    // Best-effort alert; a notification outage must not undo an order.
+    await notifyAdminOfOrder({
+      orderId, customerName, customerPhone, deliveryAddress,
+      itemCount: cartItems.reduce((sum: number, item: { quantity?: number }) => sum + (Number(item.quantity) || 1), 0),
+      total: cartItems.reduce((sum: number, item: { price?: number; quantity?: number }) => sum + (Number(item.price) || 0) * (Number(item.quantity) || 1), 0),
+    });
 
     // Order receipt diagnostics
     console.log("=== NEW OPTIC CORNER ORDER RECEIVED ===");
@@ -100,7 +106,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json({
       success: true,
-      orderId,
+      orderId: savedOrder.orderId,
       fileUrl: prescriptionFileUrl,
       message: "Order with custom prescription processed successfully!",
     });
