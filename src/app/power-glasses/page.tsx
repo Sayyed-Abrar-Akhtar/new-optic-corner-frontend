@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { Sparkles, ShieldAlert, Filter } from "lucide-react";
 import { Product, CartItem } from "@/types";
+import { useStoreProducts } from "@/lib/use-store-products";
 
 // Product catalog specific to Power Glasses
 const powerGlassesCatalog: Product[] = [
@@ -63,9 +64,11 @@ const powerGlassesCatalog: Product[] = [
 ];
 
 export default function PowerGlassesPage() {
+  const managedProducts = useStoreProducts("powerglasses");
+  const availableProducts = [...powerGlassesCatalog, ...managedProducts.filter((managed) => !powerGlassesCatalog.some((local) => local.id === managed.id))];
   const [filterShape, setFilterShape] = useState("All");
 
-  const filteredProducts = powerGlassesCatalog.filter((prod) => {
+  const filteredProducts = availableProducts.filter((prod) => {
     if (filterShape === "All") return true;
     return prod.shape === filterShape;
   });
