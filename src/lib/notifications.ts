@@ -18,7 +18,7 @@ export async function notifyAdminOfOrder(order: OrderAlert) {
     `Order: ${order.orderId}`,
     `Customer: ${order.customerName}`,
     `Phone: ${order.customerPhone}`,
-    `Delivery: ${order.deliveryAddress}`,
+    "Delivery details: open the secured admin dashboard",
     `Items: ${order.itemCount}`,
     `Cart subtotal: NPR ${order.total.toLocaleString("en-IN")}`,
   ].join("\n");
