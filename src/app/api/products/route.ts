@@ -13,7 +13,9 @@ export async function GET(request: Request) {
     }
 
     await connectToDatabase();
-    const products = await Product.find(category ? { category } : {}).sort({ createdAt: -1 }).lean();
+    const categoryFilter = category as typeof CATEGORIES[number] | null;
+    const filter = categoryFilter ? { category: categoryFilter } : {};
+    const products = await Product.find(filter).sort({ createdAt: -1 }).lean();
     return NextResponse.json({
       products: products.map((product) => ({
         id: String(product._id),
