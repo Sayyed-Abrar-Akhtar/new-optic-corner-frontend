@@ -74,3 +74,26 @@ export async function sendOrderConfirmationEmail(order: OrderReceipt) {
     console.error("Order confirmation email could not be delivered:", error);
   }
 }
+
+/** Backward-compatible receipt helper used by the checkout handler. */
+export async function sendCustomerOrderEmail(input: { email: string; customerName: string; orderId: string; total: number }) {
+  const apiKey = process.env.RESEND_API_KEY;
+  const from = process.env.ORDER_EMAIL_FROM;
+  if (!apiKey || !from || !input.email) return;
+  try {
+    const response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        from,
+        to: [input.email],
+        subject: `Order received — ${input.orderId} | New Optic Corner`,
+        html: `<div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;color:#172033"><h2>Thank you for your order, ${escapeHtml(input.customerName)}.</h2><p>We have received your order request and will contact you to confirm it.</p><p><strong>Order reference:</strong> ${escapeHtml(input.orderId)}</p><p><strong>Cart subtotal:</strong> NPR ${input.total.toLocaleString("en-IN")}</p><p>New Optic Corner</p></div>`,
+      }),
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!response.ok) console.error("Order confirmation email failed:", response.status, await response.text());
+  } catch (error) {
+    console.error("Order confirmation email could not be delivered:", error);
+  }
+}
