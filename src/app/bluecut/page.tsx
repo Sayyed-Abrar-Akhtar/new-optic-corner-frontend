@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { useStoreProducts } from "@/lib/use-store-products";
 import { Sparkles, HelpCircle, ShieldCheck } from "lucide-react";
 import { Product, CartItem } from "@/types";
 
@@ -33,6 +34,8 @@ const bluecutCatalog: Product[] = [
 ];
 
 export default function BluecutPage() {
+  const managedProducts = useStoreProducts("bluecut");
+  const availableProducts = [...bluecutCatalog, ...managedProducts.filter((managed) => !bluecutCatalog.some((local) => local.id === managed.id))];
   const addToCart = (product: Product) => {
     try {
       const stored = localStorage.getItem("noc_cart");
@@ -69,7 +72,7 @@ export default function BluecutPage() {
 
       {/* Products Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-        {bluecutCatalog.map((prod) => (
+        {availableProducts.map((prod) => (
           <div
             key={prod.id}
             className="bg-white dark:bg-slate-900 rounded-2xl border border-gray-100 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col justify-between group"

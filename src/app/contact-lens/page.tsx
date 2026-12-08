@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { Sparkles, CheckCircle2, ShieldCheck, Filter } from "lucide-react";
 import { Product, CartItem } from "@/types";
+import { useStoreProducts } from "@/lib/use-store-products";
 
 // Product catalog specific to Contact Lens
 const contactLensCatalog: Product[] = [
@@ -45,9 +46,11 @@ const contactLensCatalog: Product[] = [
 ];
 
 export default function ContactLensPage() {
+  const managedProducts = useStoreProducts("contactlens");
+  const availableProducts = [...contactLensCatalog, ...managedProducts.filter((managed) => !contactLensCatalog.some((local) => local.id === managed.id))];
   const [filterDuration, setFilterDuration] = useState("All");
 
-  const filteredProducts = contactLensCatalog.filter((prod) => {
+  const filteredProducts = availableProducts.filter((prod) => {
     if (filterDuration === "All") return true;
     return prod.duration === filterDuration;
   });

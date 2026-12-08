@@ -1,32 +1,47 @@
 import { NextResponse } from "next/server";
+import { randomUUID } from "node:crypto";
 import { connectToDatabase } from "@/lib/db";
 import Order from "@/models/Order";
 import { uploadToCloudinary } from "@/lib/cloudinary";
+import { notifyAdminOfOrder, sendCustomerOrderEmail } from "@/lib/notifications";
 
 export async function POST(request: Request) {
+  const origin = request.headers.get("origin");
+  if (!origin || origin !== new URL(request.url).origin) {
+    return NextResponse.json({ error: "Invalid request origin." }, { status: 403 });
+  }
+
   try {
     const formData = await request.formData();
 
     const customerName = formData.get("customerName") as string;
     const customerPhone = formData.get("customerPhone") as string;
+    const customerEmail = formData.get("customerEmail") as string;
     const deliveryAddress = formData.get("deliveryAddress") as string;
     const prescriptionMethod = formData.get("prescriptionMethod") as "upload" | "manual" | "none";
     const cartItemsRaw = formData.get("cartItems") as string;
     const additionalNotes = formData.get("additionalNotes") as string || "";
 
-    if (!customerName || !customerPhone || !deliveryAddress || !prescriptionMethod || !cartItemsRaw) {
+    if (!customerName || !customerPhone || !customerEmail || !deliveryAddress || !prescriptionMethod || !cartItemsRaw) {
       return NextResponse.json(
         { error: "Required fields are missing." },
         { status: 400 }
       );
     }
 
-    const orderId = "NOC-" + Math.floor(100000 + Math.random() * 900000);
-    let prescriptionFileUrl = "";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail)) {
+      return NextResponse.json({ error: "Please provide a valid email address." }, { status: 400 });
+    }
+
+    const orderId = "NOC-" + randomUUID().replace(/-/g, "").slice(0, 12).toUpperCase();
+    let prescriptionPublicId: string | undefined;
+    let prescriptionResourceType: string | undefined;
+    let prescriptionFormat: string | undefined;
 
     // Process file upload if method is upload
     if (prescriptionMethod === "upload") {
       const file = formData.get("prescriptionFile") as File | null;
+      if (!file) return NextResponse.json({ error: "Please attach your prescription file." }, { status: 400 });
       if (file) {
         // Validate size and mimetype
         const allowedTypes = ["image/jpeg", "image/png", "image/jpg", "application/pdf"];
@@ -49,9 +64,11 @@ export async function POST(request: Request) {
         const buffer = Buffer.from(bytes);
 
         // Upload prescription image to Cloudinary securely
-        const uploadResult = await uploadToCloudinary(buffer, "new-optic-corner-prescriptions");
-        prescriptionFileUrl = uploadResult.secure_url;
-        console.log(`Saved prescription slip to Cloudinary: ${prescriptionFileUrl}`);
+        const uploadResult = await uploadToCloudinary(buffer, "new-optic-corner-prescriptions", { access: "authenticated" });
+        prescriptionPublicId = uploadResult.public_id;
+        prescriptionResourceType = uploadResult.resource_type;
+        prescriptionFormat = file.type === "application/pdf" ? "pdf" : file.type === "image/png" ? "png" : "jpg";
+        console.log(`Saved private prescription asset for order ${orderId}.`);
       }
     }
 
@@ -65,43 +82,59 @@ export async function POST(request: Request) {
     }
 
     const cartItems = JSON.parse(cartItemsRaw);
-
-    // Save order details inside MongoDB database
-    try {
-      await connectToDatabase();
-      await Order.create({
-        orderId,
-        customerName,
-        customerPhone,
-        deliveryAddress,
-        prescriptionMethod,
-        prescriptionFileUrl,
-        manualValues: parsedManualValues,
-        cartItems,
-        additionalNotes,
-        status: "pending",
-      });
-      console.log(`Successfully stored order ${orderId} in MongoDB database!`);
-    } catch (dbErr) {
-      console.error("Failed to store order in MongoDB database, proceeding gracefully:", dbErr);
+    if (!Array.isArray(cartItems) || cartItems.length === 0 || cartItems.length > 30) {
+      return NextResponse.json({ error: "Your cart is empty or invalid." }, { status: 400 });
+    }
+    const validCart = cartItems.every((item) =>
+      item &&
+      typeof item.id === "string" && item.id.length <= 128 &&
+      typeof item.name === "string" && item.name.trim().length > 0 && item.name.length <= 160 &&
+      Number.isFinite(Number(item.price)) && Number(item.price) > 0 &&
+      Number.isInteger(Number(item.quantity)) && Number(item.quantity) > 0 && Number(item.quantity) <= 20
+    );
+    if (!validCart || !["upload", "manual", "none"].includes(prescriptionMethod)) {
+      return NextResponse.json({ error: "One or more order items are invalid." }, { status: 400 });
+    }
+    if (additionalNotes.length > 1000) {
+      return NextResponse.json({ error: "Additional notes are too long." }, { status: 400 });
     }
 
-    // Order receipt diagnostics
-    console.log("=== NEW OPTIC CORNER ORDER RECEIVED ===");
-    console.log(`Order ID: ${orderId}`);
-    console.log(`Customer: ${customerName} (${customerPhone})`);
-    console.log(`Delivery Address: ${deliveryAddress}`);
-    console.log(`Prescription Method: ${prescriptionMethod}`);
-    if (prescriptionFileUrl) console.log(`Prescription File Url: ${prescriptionFileUrl}`);
-    if (parsedManualValues) console.log("Manual Power values:", parsedManualValues);
-    console.log("Items Ordered:", cartItems);
-    console.log(`Additional notes: ${additionalNotes}`);
-    console.log("======================================");
+    // An order is successful only after MongoDB confirms persistence.
+    await connectToDatabase();
+    const savedOrder = await Order.create({
+      orderId,
+      customerName,
+      customerPhone,
+      customerEmail: customerEmail || undefined,
+      deliveryAddress,
+      prescriptionMethod,
+      prescriptionPublicId,
+      prescriptionResourceType,
+      prescriptionFormat,
+      manualValues: parsedManualValues,
+      cartItems,
+      additionalNotes,
+      status: "pending",
+    });
+    console.log(`Successfully stored order ${orderId} in MongoDB database!`);
+
+    // Best-effort alert; a notification outage must not undo an order.
+    const orderTotal = cartItems.reduce((sum: number, item: { price?: number; quantity?: number }) => sum + (Number(item.price) || 0) * (Number(item.quantity) || 1), 0);
+    await Promise.all([
+      notifyAdminOfOrder({
+        orderId, customerName, customerPhone, deliveryAddress,
+        itemCount: cartItems.reduce((sum: number, item: { quantity?: number }) => sum + (Number(item.quantity) || 1), 0),
+        total: orderTotal,
+      }),
+      sendCustomerOrderEmail({ email: customerEmail, customerName, orderId, total: orderTotal }),
+    ]);
+
+    // Avoid writing customer contact, address, cart or prescription data to application logs.
+    console.info("Order persisted successfully:", orderId);
 
     return NextResponse.json({
       success: true,
-      orderId,
-      fileUrl: prescriptionFileUrl,
+      orderId: savedOrder.orderId,
       message: "Order with custom prescription processed successfully!",
     });
   } catch (error) {

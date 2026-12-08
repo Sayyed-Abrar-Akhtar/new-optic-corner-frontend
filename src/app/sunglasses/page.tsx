@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { Sparkles, HelpCircle, Filter } from "lucide-react";
 import { Product, CartItem } from "@/types";
+import { useStoreProducts } from "@/lib/use-store-products";
 
 // Product catalog specific to Sunglasses
 const sunglassesCatalog: Product[] = [
@@ -63,9 +64,11 @@ const sunglassesCatalog: Product[] = [
 ];
 
 export default function SunglassesPage() {
+  const managedProducts = useStoreProducts("sunglasses");
+  const availableProducts = [...sunglassesCatalog, ...managedProducts.filter((managed) => !sunglassesCatalog.some((local) => local.id === managed.id))];
   const [filterType, setFilterType] = useState("All");
 
-  const filteredProducts = sunglassesCatalog.filter((prod) => {
+  const filteredProducts = availableProducts.filter((prod) => {
     if (filterType === "All") return true;
     if (filterType === "Polarized") return prod.lensType?.toLowerCase().includes("polarized") ?? false;
     if (filterType === "UV400 Only") return prod.lensType === "UV400 Protected";
