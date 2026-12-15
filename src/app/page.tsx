@@ -12,7 +12,7 @@ import {
   Grid,
   Info,
 } from "lucide-react";
-import { CartItem } from "@/types";
+import { Product, CartItem } from "@/types";
 import { useStoreProducts } from "@/lib/use-store-products";
 
 const categoryList = [
