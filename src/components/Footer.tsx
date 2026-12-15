@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Phone, MessageSquare, Compass, ShieldCheck } from "lucide-react";
 
 export default function Footer() {
@@ -17,9 +18,9 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-slate-900 text-slate-300 border-t border-slate-800">
+    <footer className="bg-[#12313D] text-slate-300 border-t border-[#234B55]">
       {/* Newsletter Signup Banner */}
-      <div className="bg-gradient-to-r from-blue-950 via-slate-900 to-blue-950 border-b border-slate-800 py-12 px-4 sm:px-6 lg:px-8">
+      <div className="bg-gradient-to-r from-[#153E4B] via-[#12313D] to-[#153E4B] border-b border-[#234B55] py-12 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center space-y-6 md:space-y-0">
           <div className="md:max-w-md">
             <h3 className="text-xl font-bold text-white mb-2 tracking-tight">Subscribe to our Newsletter</h3>
@@ -58,7 +59,7 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-4 py-12 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8">
         {/* About Company Column */}
         <div className="space-y-4">
-          <h4 className="text-lg font-bold text-white tracking-wide">New Optic Corner</h4>
+          <Image src="/brand/noc-wordmark.svg" alt="New Optic Corner" width={230} height={46} className="h-11 w-auto rounded-lg bg-white px-2 py-1" />
           <p className="text-sm text-slate-400 leading-relaxed">
             Premium optical store based in Kathmandu, Nepal. Providing highest quality prescription eyeglasses, designer sunglasses, and contact lenses at direct factory prices.
           </p>
@@ -153,7 +154,7 @@ export default function Footer() {
       </div>
 
       {/* Footer Bottom copyright bar */}
-      <div className="bg-slate-950 border-t border-slate-800 text-slate-500 text-xs py-6 px-4 sm:px-6 lg:px-8">
+      <div className="bg-[#0D2732] border-t border-[#234B55] text-slate-500 text-xs py-6 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0">
           <p>© Copyright 2026. New Optic Corner. All rights reserved.</p>
           <p className="flex items-center space-x-1">
