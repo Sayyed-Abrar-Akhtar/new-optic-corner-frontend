@@ -17,15 +17,15 @@ export default function ThemeToggle() {
 
   useEffect(() => {
     const stored = window.localStorage.getItem("noc_theme");
-    const initial: ThemeChoice = stored === "light" || stored === "dark" ? stored : "system";
-    setChoice(initial);
-    applyTheme(initial);
-    if (initial !== "system") return;
+    const activeChoice: ThemeChoice = stored === "light" || stored === "dark" ? stored : choice;
+    if (activeChoice !== choice) setChoice(activeChoice);
+    applyTheme(activeChoice);
+    if (activeChoice !== "system") return;
     const media = window.matchMedia("(prefers-color-scheme: dark)");
     const update = () => applyTheme("system");
     media.addEventListener("change", update);
     return () => media.removeEventListener("change", update);
-  }, []);
+  }, [choice]);
 
   const cycleTheme = () => {
     const next: ThemeChoice = choice === "system" ? "light" : choice === "light" ? "dark" : "system";
