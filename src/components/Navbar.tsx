@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ShoppingBag, Menu, X, Phone, MapPin, ChevronDown } from "lucide-react";
+import ThemeToggle from "@/components/ThemeToggle";
 import { CartItem } from "@/types";
 
 const links = [
@@ -64,6 +65,7 @@ export default function Navbar() {
           </nav>
 
           <div className="flex items-center gap-2 sm:gap-3">
+            <ThemeToggle />
             <Link href="/cart" className="relative inline-flex h-11 items-center gap-2 rounded-full border border-[#DCE7E2] bg-white px-3.5 text-[#173D4B] transition hover:border-[#8BBDB1] hover:bg-[#F2F8F5]" aria-label="Shopping bag">
               <ShoppingBag className="h-[18px] w-[18px]" />
               <span className="hidden text-xs font-semibold sm:inline">Bag</span>
