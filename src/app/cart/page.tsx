@@ -237,7 +237,7 @@ export default function CartPage() {
   if (cartItems.length === 0) {
     return (
       <div className="max-w-md mx-auto py-24 px-4 text-center space-y-6">
-        <div className="bg-slate-100 dark:bg-slate-900 w-24 h-24 rounded-full flex items-center justify-center mx-auto text-5xl select-none">
+        <div className="bg-[var(--noc-surface-muted)]  w-24 h-24 rounded-full flex items-center justify-center mx-auto text-5xl select-none">
           🛒
         </div>
         <div className="space-y-2">
@@ -275,8 +275,8 @@ export default function CartPage() {
                   </span>
                   <div>
                     <h3 className="font-bold text-base leading-snug">{item.name}</h3>
-                    <p className="text-xs text-slate-400 capitalize">{item.category || "spectacles"}</p>
-                    <p className="font-extrabold text-blue-600 dark:text-blue-400 text-sm mt-1">
+                    <p className="text-xs text-[var(--noc-muted)] capitalize">{item.category || "spectacles"}</p>
+                    <p className="font-extrabold text-blue-600  text-sm mt-1">
                       रु {item.price.toLocaleString()}
                     </p>
                   </div>
@@ -288,7 +288,7 @@ export default function CartPage() {
                     <button
                       type="button"
                       onClick={() => updateQuantity(item.id, -1)}
-                      className="p-2 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer"
+                      className="p-2 hover:bg-[var(--noc-surface-muted)] transition-colors cursor-pointer"
                     >
                       <Minus className="w-3.5 h-3.5" />
                     </button>
@@ -296,7 +296,7 @@ export default function CartPage() {
                     <button
                       type="button"
                       onClick={() => updateQuantity(item.id, 1)}
-                      className="p-2 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer"
+                      className="p-2 hover:bg-[var(--noc-surface-muted)] transition-colors cursor-pointer"
                     >
                       <Plus className="w-3.5 h-3.5" />
                     </button>
@@ -304,7 +304,7 @@ export default function CartPage() {
                   <button
                     type="button"
                     onClick={() => removeItem(item.id)}
-                    className="text-red-500 hover:text-red-600 p-2 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/20 transition-all cursor-pointer"
+                    className="text-red-500 hover:text-red-600 p-2 rounded-lg hover:bg-red-50 transition-all cursor-pointer"
                     aria-label="Remove item"
                   >
                     <Trash2 className="w-4 h-4" />
@@ -315,8 +315,8 @@ export default function CartPage() {
           </div>
 
           {/* Promotion / Instruction box */}
-          <div className="bg-gradient-to-tr from-blue-900/10 via-indigo-900/5 to-slate-900/10 border border-blue-100 dark:border-slate-850 p-6 rounded-3xl space-y-3">
-            <h4 className="font-bold text-sm text-blue-900 dark:text-blue-400 flex items-center space-x-1.5">
+          <div className="bg-gradient-to-tr from-blue-900/10 via-indigo-900/5 to-slate-900/10 border border-blue-100  p-6 rounded-3xl space-y-3">
+            <h4 className="font-bold text-sm text-blue-900  flex items-center space-x-1.5">
               <span>🎁 Buy 2 Get 1 Free Applied Automatically</span>
             </h4>
             <p className="text-xs text-[var(--noc-muted)] leading-relaxed">
@@ -326,7 +326,7 @@ export default function CartPage() {
 
           {/* Detailed Prescription Selector section */}
           <div className="noc-surface p-6 sm:p-8 rounded-3xl shadow-xs space-y-6">
-            <div className="flex items-center space-x-2 border-b border-gray-100 dark:border-slate-850 pb-4">
+            <div className="flex items-center space-x-2 border-b border-[var(--noc-border)]  pb-4">
               <FileText className="w-5 h-5 text-blue-600 shrink-0" />
               <h3 className="font-extrabold text-lg">Detailed Prescription Form</h3>
             </div>
@@ -349,27 +349,27 @@ export default function CartPage() {
                     onClick={() => setPrescriptionMethod(tab.key as "upload" | "manual" | "none")}
                     className={`p-3.5 rounded-xl border text-center transition-all cursor-pointer flex flex-col items-center justify-center space-y-1 ${
                       prescriptionMethod === tab.key
-                        ? "border-blue-600 bg-blue-50/40 text-blue-700 dark:bg-blue-950/20 dark:text-blue-400 dark:border-blue-400 font-bold"
-                        : "border-gray-150 bg-slate-50/50 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-850/40 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 text-xs"
+                        ? "border-blue-600 bg-blue-50/40 text-blue-700    font-bold"
+                        : "border-gray-150 bg-[var(--noc-surface-muted)]/50 hover:bg-[var(--noc-surface-muted)] text-[var(--noc-ink-soft)]  text-xs"
                     }`}
                   >
                     <span className="text-xs font-bold leading-none">{tab.label}</span>
-                    <span className="text-[10px] text-slate-400 font-medium leading-none">{tab.desc}</span>
+                    <span className="text-[10px] text-[var(--noc-muted)] font-medium leading-none">{tab.desc}</span>
                   </button>
                 ))}
               </div>
 
               {/* 1. Upload Option */}
               {prescriptionMethod === "upload" && (
-                <div className="border-2 border-dashed border-gray-200 dark:border-slate-800 rounded-2xl p-6 text-center space-y-4 bg-[var(--noc-surface-muted)] transition-all hover:border-blue-400">
-                  <div className="mx-auto w-12 h-12 rounded-full bg-blue-100 dark:bg-slate-800 flex items-center justify-center text-blue-600">
+                <div className="border-2 border-dashed border-[var(--noc-border)]  rounded-2xl p-6 text-center space-y-4 bg-[var(--noc-surface-muted)] transition-all hover:border-blue-400">
+                  <div className="mx-auto w-12 h-12 rounded-full bg-blue-100  flex items-center justify-center text-blue-600">
                     <Upload className="w-5 h-5" />
                   </div>
                   <div className="space-y-1">
                     <p className="text-xs font-bold text-[var(--noc-ink-soft)]">
                       {prescriptionFileName || "Choose your prescription slip image"}
                     </p>
-                    <p className="text-[10px] text-slate-400">Supports PNG, JPEG, PDF files up to 10MB</p>
+                    <p className="text-[10px] text-[var(--noc-muted)]">Supports PNG, JPEG, PDF files up to 10MB</p>
                   </div>
                   <div>
                     <label className="bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs px-4 py-2 rounded-lg cursor-pointer inline-flex items-center space-x-1.5 transition-colors">
@@ -388,26 +388,26 @@ export default function CartPage() {
 
               {/* 2. Manual Form Coordinates */}
               {prescriptionMethod === "manual" && (
-                <div className="space-y-4 border border-gray-100 dark:border-slate-850 p-4 sm:p-5 rounded-2xl bg-[var(--noc-surface-muted)] text-xs">
-                  <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">Power values coordinates:</p>
+                <div className="space-y-4 border border-[var(--noc-border)]  p-4 sm:p-5 rounded-2xl bg-[var(--noc-surface-muted)] text-xs">
+                  <p className="text-[11px] font-bold text-[var(--noc-muted)] uppercase tracking-wider mb-2">Power values coordinates:</p>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     {/* Right Eye (OD) */}
                     <div className="space-y-3">
-                      <div className="flex items-center space-x-1 border-b border-gray-100 dark:border-slate-850 pb-1.5">
+                      <div className="flex items-center space-x-1 border-b border-[var(--noc-border)]  pb-1.5">
                         <span className="w-2 h-2 rounded-full bg-blue-600" />
                         <span className="font-extrabold text-xs text-[var(--noc-ink-soft)]">RIGHT EYE (OD)</span>
                       </div>
                       <div className="grid grid-cols-4 gap-2">
                         {["Sph", "Cyl", "Axis", "Add"].map((fld) => (
                           <div key={fld}>
-                            <label className="block text-[10px] text-slate-400 mb-1">{fld.toUpperCase()}</label>
+                            <label className="block text-[10px] text-[var(--noc-muted)] mb-1">{fld.toUpperCase()}</label>
                             <input
                               type="text"
                               placeholder="0.00"
                               value={manualValues[`od${fld}`] || ""}
                               onChange={(e) => handleManualValueChange(`od${fld}`, e.target.value)}
-                              className="w-full bg-white dark:bg-slate-800 border border-[var(--noc-border-strong)] rounded-lg p-2 text-center text-xs text-slate-800 dark:text-white font-semibold focus:outline-none focus:ring-1 focus:ring-blue-500"
+                              className="w-full bg-[var(--noc-surface)]  border border-[var(--noc-border-strong)] rounded-lg p-2 text-center text-xs text-[var(--noc-ink)]  font-semibold focus:outline-none focus:ring-1 focus:ring-blue-500"
                             />
                           </div>
                         ))}
@@ -416,20 +416,20 @@ export default function CartPage() {
 
                     {/* Left Eye (OS) */}
                     <div className="space-y-3">
-                      <div className="flex items-center space-x-1 border-b border-gray-100 dark:border-slate-850 pb-1.5">
+                      <div className="flex items-center space-x-1 border-b border-[var(--noc-border)]  pb-1.5">
                         <span className="w-2 h-2 rounded-full bg-indigo-500" />
                         <span className="font-extrabold text-xs text-[var(--noc-ink-soft)]">LEFT EYE (OS)</span>
                       </div>
                       <div className="grid grid-cols-4 gap-2">
                         {["Sph", "Cyl", "Axis", "Add"].map((fld) => (
                           <div key={fld}>
-                            <label className="block text-[10px] text-slate-400 mb-1">{fld.toUpperCase()}</label>
+                            <label className="block text-[10px] text-[var(--noc-muted)] mb-1">{fld.toUpperCase()}</label>
                             <input
                               type="text"
                               placeholder="0.00"
                               value={manualValues[`os${fld}`] || ""}
                               onChange={(e) => handleManualValueChange(`os${fld}`, e.target.value)}
-                              className="w-full bg-white dark:bg-slate-800 border border-[var(--noc-border-strong)] rounded-lg p-2 text-center text-xs text-slate-800 dark:text-white font-semibold focus:outline-none focus:ring-1 focus:ring-blue-500"
+                              className="w-full bg-[var(--noc-surface)]  border border-[var(--noc-border-strong)] rounded-lg p-2 text-center text-xs text-[var(--noc-ink)]  font-semibold focus:outline-none focus:ring-1 focus:ring-blue-500"
                             />
                           </div>
                         ))}
@@ -439,13 +439,13 @@ export default function CartPage() {
 
                   {/* PD Parameter */}
                   <div className="pt-2">
-                    <label className="block text-[10px] text-slate-400 mb-1">PUPILLARY DISTANCE (PD) *</label>
+                    <label className="block text-[10px] text-[var(--noc-muted)] mb-1">PUPILLARY DISTANCE (PD) *</label>
                     <input
                       type="text"
                       placeholder="e.g. 63mm"
                       value={manualValues.pd || ""}
                       onChange={(e) => handleManualValueChange("pd", e.target.value)}
-                      className="w-28 bg-white dark:bg-slate-800 border border-[var(--noc-border-strong)] rounded-lg p-2 text-center text-xs text-slate-800 dark:text-white font-semibold focus:outline-none focus:ring-1 focus:ring-blue-500"
+                      className="w-28 bg-[var(--noc-surface)]  border border-[var(--noc-border-strong)] rounded-lg p-2 text-center text-xs text-[var(--noc-ink)]  font-semibold focus:outline-none focus:ring-1 focus:ring-blue-500"
                     />
                   </div>
                 </div>
@@ -453,7 +453,7 @@ export default function CartPage() {
 
               {/* 3. None (Standard Fashion) */}
               {prescriptionMethod === "none" && (
-                <div className="bg-[var(--noc-surface-muted)] p-4 rounded-2xl border border-gray-100 dark:border-slate-850 text-xs text-[var(--noc-muted)] leading-relaxed flex items-center space-x-2">
+                <div className="bg-[var(--noc-surface-muted)] p-4 rounded-2xl border border-[var(--noc-border)]  text-xs text-[var(--noc-muted)] leading-relaxed flex items-center space-x-2">
                   <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" />
                   <span>Standard Non-Prescription lenses. Fits with zero-power visual protection styling.</span>
                 </div>
@@ -479,7 +479,7 @@ export default function CartPage() {
                   placeholder="e.g. Ram Bahadur"
                   value={customerName}
                   onChange={(e) => setCustomerName(e.target.value)}
-                  className="w-full bg-[var(--noc-surface-muted)] border border-[var(--noc-border-strong)] rounded-lg px-4.5 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all text-slate-800 dark:text-white"
+                  className="w-full bg-[var(--noc-surface-muted)] border border-[var(--noc-border-strong)] rounded-lg px-4.5 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all text-[var(--noc-ink)] "
                 />
               </div>
               <div>
@@ -492,7 +492,7 @@ export default function CartPage() {
                   placeholder="e.g. +977 9849146927"
                   value={customerPhone}
                   onChange={(e) => setCustomerPhone(e.target.value)}
-                  className="w-full bg-[var(--noc-surface-muted)] border border-[var(--noc-border-strong)] rounded-lg px-4.5 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all text-slate-800 dark:text-white"
+                  className="w-full bg-[var(--noc-surface-muted)] border border-[var(--noc-border-strong)] rounded-lg px-4.5 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all text-[var(--noc-ink)] "
                 />
               </div>
               <div>
@@ -505,7 +505,7 @@ export default function CartPage() {
                   placeholder="you@example.com"
                   value={customerEmail}
                   onChange={(e) => setCustomerEmail(e.target.value)}
-                  className="w-full bg-[var(--noc-surface-muted)] border border-[var(--noc-border-strong)] rounded-lg px-4.5 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all text-slate-800 dark:text-white"
+                  className="w-full bg-[var(--noc-surface-muted)] border border-[var(--noc-border-strong)] rounded-lg px-4.5 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all text-[var(--noc-ink)] "
                 />
               </div>
               <div>
@@ -518,7 +518,7 @@ export default function CartPage() {
                   placeholder="e.g. New Road, Kathmandu"
                   value={deliveryAddress}
                   onChange={(e) => setDeliveryAddress(e.target.value)}
-                  className="w-full bg-[var(--noc-surface-muted)] border border-[var(--noc-border-strong)] rounded-lg px-4.5 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all text-slate-800 dark:text-white"
+                  className="w-full bg-[var(--noc-surface-muted)] border border-[var(--noc-border-strong)] rounded-lg px-4.5 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all text-[var(--noc-ink)] "
                 />
               </div>
             </div>
@@ -533,13 +533,13 @@ export default function CartPage() {
                 rows={3}
                 value={additionalNotes}
                 onChange={(e) => setAdditionalNotes(e.target.value)}
-                className="w-full bg-[var(--noc-surface-muted)] border border-[var(--noc-border-strong)] rounded-lg px-4.5 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all text-slate-800 dark:text-white"
+                className="w-full bg-[var(--noc-surface-muted)] border border-[var(--noc-border-strong)] rounded-lg px-4.5 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all text-[var(--noc-ink)] "
               />
             </div>
 
             {/* Upload message if successful */}
             {uploadSuccessMessage && (
-              <div className="bg-emerald-50/50 border border-emerald-500 text-emerald-800 dark:bg-slate-900/40 dark:text-emerald-400 p-3 rounded-lg text-[11px] font-bold flex items-center space-x-1.5">
+              <div className="bg-emerald-50/50 border border-emerald-500 text-emerald-800   p-3 rounded-lg text-[11px] font-bold flex items-center space-x-1.5">
                 <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
                 <span>{uploadSuccessMessage}</span>
               </div>
@@ -547,14 +547,14 @@ export default function CartPage() {
 
             {/* Error message if failed */}
             {checkoutError && (
-              <div className="bg-rose-50/50 border border-rose-500 text-rose-800 dark:bg-slate-900/40 dark:text-rose-400 p-3 rounded-lg text-[11px] font-bold flex items-center space-x-1.5">
+              <div className="bg-rose-50/50 border border-rose-500 text-rose-800   p-3 rounded-lg text-[11px] font-bold flex items-center space-x-1.5">
                 <ShieldAlert className="w-4 h-4 text-rose-500 shrink-0" />
                 <span>{checkoutError}</span>
               </div>
             )}
 
             {/* Order Checkout pricing summary */}
-            <div className="border-t border-gray-100 dark:border-slate-850 pt-4 space-y-2">
+            <div className="border-t border-[var(--noc-border)]  pt-4 space-y-2">
               <div className="flex justify-between text-[var(--noc-muted)] font-medium">
                 <span>Subtotal ({itemsCount} items)</span>
                 <span>रु {subtotal.toLocaleString()}</span>
@@ -569,9 +569,9 @@ export default function CartPage() {
                 <span>Standard Delivery (Nepal)</span>
                 <span className="text-emerald-600 font-bold">FREE</span>
               </div>
-              <div className="flex justify-between border-t border-gray-100 dark:border-slate-850 pt-3 text-base font-extrabold">
+              <div className="flex justify-between border-t border-[var(--noc-border)]  pt-3 text-base font-extrabold">
                 <span>Order Total</span>
-                <span className="text-blue-600 dark:text-blue-400">रु {finalTotal.toLocaleString()}</span>
+                <span className="text-blue-600 ">रु {finalTotal.toLocaleString()}</span>
               </div>
             </div>
 
@@ -586,7 +586,7 @@ export default function CartPage() {
             </button>
           </form>
 
-          <p className="text-[10px] text-slate-400 text-center">
+          <p className="text-[10px] text-[var(--noc-muted)] text-center">
             Clicking checkout automatically uploads your prescription file securely, constructs your item receipt and launches WhatsApp or Viber chat directly with our store owner, Abdullah Muslim. No logins or credit cards needed!
           </p>
         </div>
