@@ -5,37 +5,9 @@ import { useStoreProducts } from "@/lib/use-store-products";
 import { Sparkles, HelpCircle, ShieldCheck } from "lucide-react";
 import { Product, CartItem } from "@/types";
 
-// Product catalog specific to Bluecut
-const bluecutCatalog: Product[] = [
-  {
-    id: "bluecut-1",
-    name: "Classic Bluecut Eyeglasses",
-    price: 1250,
-    tag: "popular",
-    image: "💻",
-    desc: "Blocks up to 99% of high-energy blue violet rays emitted by smartphones, laptops, and tablets. Reduces ocular strain completely.",
-  },
-  {
-    id: "bluecut-2",
-    name: "Premium Super-Hydrophobic Bluecut Lenses",
-    price: 1950,
-    tag: "premium",
-    image: "💻",
-    desc: "Premium bluecut protective lenses with super-hydrophobic, anti-dust, anti-scratch and anti-reflective double coat finishes.",
-  },
-  {
-    id: "bluecut-3",
-    name: "Photochromic Transition Bluecut Glasses",
-    price: 2400,
-    tag: "bestseller",
-    image: "🕶️",
-    desc: "A true hybrid. Remains completely clear indoors while blocking blue light, and transitions rapidly into a dark UV sunglass outdoors.",
-  },
-];
-
 export default function BluecutPage() {
   const managedProducts = useStoreProducts("bluecut");
-  const availableProducts = [...bluecutCatalog, ...managedProducts.filter((managed) => !bluecutCatalog.some((local) => local.id === managed.id))];
+  const availableProducts = managedProducts;
   const addToCart = (product: Product) => {
     try {
       const stored = localStorage.getItem("noc_cart");
@@ -79,9 +51,11 @@ export default function BluecutPage() {
           >
             <div className="p-6 space-y-4">
               <div className="bg-slate-100 dark:bg-slate-800 rounded-xl aspect-square flex items-center justify-center relative overflow-hidden group-hover:bg-slate-200 dark:group-hover:bg-slate-750 transition-colors">
-                <span className="text-8xl select-none group-hover:scale-110 transition-transform duration-300">
-                  {prod.image}
-                </span>
+                <>{prod.image && (prod.image.startsWith("http") || prod.image.startsWith("/")) ? (
+                    <img src={prod.image} alt={prod.name} className="w-full h-full object-contain p-4" loading="lazy" />
+                  ) : (
+                    <span className="text-8xl select-none group-hover:scale-110 transition-transform duration-300">{prod.image || "👓"}</span>
+                  )}</>
                 {prod.tag && (
                   <span className="absolute top-3 left-3 bg-indigo-600 text-white font-bold text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full shadow-sm">
                     {prod.tag}

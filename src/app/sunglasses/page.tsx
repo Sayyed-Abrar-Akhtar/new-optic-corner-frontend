@@ -5,67 +5,9 @@ import { Sparkles, HelpCircle, Filter } from "lucide-react";
 import { Product, CartItem } from "@/types";
 import { useStoreProducts } from "@/lib/use-store-products";
 
-// Product catalog specific to Sunglasses
-const sunglassesCatalog: Product[] = [
-  {
-    id: "sunglasses-1",
-    name: "Classic Sunglasses",
-    price: 850,
-    tag: "newin",
-    image: "🕶️",
-    desc: "UV protected premium finish black aviators with durable metallic frame.",
-    lensType: "UV400 Protected",
-  },
-  {
-    id: "sunglasses-2",
-    name: "Fancy Sunglasses",
-    price: 975,
-    tag: "hot",
-    image: "🕶️",
-    desc: "Stylish oversized design, perfect for bright sunny days and fashion statements.",
-    lensType: "Polarized Lenses",
-  },
-  {
-    id: "sunglasses-3",
-    name: "Latest Fancy Sunglasses",
-    price: 775,
-    tag: "newin",
-    image: "🕶️",
-    desc: "Fashionable unisex look, sleek ultra-light standard frame.",
-    lensType: "UV400 Protected",
-  },
-  {
-    id: "sunglasses-4",
-    name: "Retro Wayfarer Sunglasses",
-    price: 1150,
-    tag: "popular",
-    image: "🕶️",
-    desc: "Classic horn-rimmed layout with rich acetate material.",
-    lensType: "Polarized Lenses",
-  },
-  {
-    id: "sunglasses-5",
-    name: "Titanium Sport Sunglasses",
-    price: 1450,
-    tag: "premium",
-    image: "🕶️",
-    desc: "Ultra durable flexible sunglasses ideal for outdoor biking and running.",
-    lensType: "Polarized UV400",
-  },
-  {
-    id: "sunglasses-6",
-    name: "Hexagonal Geometric Sunglasses",
-    price: 990,
-    tag: "newin",
-    image: "🕶️",
-    desc: "Unique geometric thin metallic profile with gradient lenses.",
-    lensType: "UV400 Gradient",
-  },
-];
-
 export default function SunglassesPage() {
   const managedProducts = useStoreProducts("sunglasses");
-  const availableProducts = [...sunglassesCatalog, ...managedProducts.filter((managed) => !sunglassesCatalog.some((local) => local.id === managed.id))];
+  const availableProducts = managedProducts;
   const [filterType, setFilterType] = useState("All");
 
   const filteredProducts = availableProducts.filter((prod) => {
@@ -146,9 +88,11 @@ export default function SunglassesPage() {
             >
               <div className="p-6 space-y-4">
                 <div className="bg-slate-100 dark:bg-slate-800 rounded-xl aspect-square flex items-center justify-center relative overflow-hidden group-hover:bg-slate-200 dark:group-hover:bg-slate-750 transition-colors">
-                  <span className="text-8xl select-none group-hover:scale-110 transition-transform duration-300">
-                    {prod.image}
-                  </span>
+                  <>{prod.image && (prod.image.startsWith("http") || prod.image.startsWith("/")) ? (
+                    <img src={prod.image} alt={prod.name} className="w-full h-full object-contain p-4" loading="lazy" />
+                  ) : (
+                    <span className="text-8xl select-none group-hover:scale-110 transition-transform duration-300">{prod.image || "👓"}</span>
+                  )}</>
                   {prod.tag && (
                     <span className="absolute top-3 left-3 bg-indigo-600 text-white font-bold text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full shadow-sm">
                       {prod.tag}

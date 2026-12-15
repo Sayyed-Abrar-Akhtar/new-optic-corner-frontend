@@ -1,37 +1,48 @@
 import { NextResponse } from "next/server";
-import { connectToDatabase } from "@/lib/db";
-import Product from "@/models/Product";
+
+const BACKEND_API_URL = (
+  process.env.BACKEND_API_URL || "https://admin.newopticcorner.com.np"
+).replace(/\/$/, "");
 
 const CATEGORIES = ["sunglasses", "powerglasses", "contactlens", "bluecut"] as const;
 
 export async function GET(request: Request) {
+  const { searchParams } = new URL(request.url);
+  const category = searchParams.get("category");
+
+  if (category && !CATEGORIES.includes(category as typeof CATEGORIES[number])) {
+    return NextResponse.json({ error: "Invalid product category." }, { status: 400 });
+  }
+
+  const backendUrl = new URL("/api/products", BACKEND_API_URL);
+  if (category) backendUrl.searchParams.set("category", category);
+
   try {
-    const { searchParams } = new URL(request.url);
-    const category = searchParams.get("category");
-    if (category && !CATEGORIES.includes(category as typeof CATEGORIES[number])) {
-      return NextResponse.json({ error: "Invalid product category." }, { status: 400 });
+    const response = await fetch(backendUrl, {
+      method: "GET",
+      headers: { Accept: "application/json" },
+      cache: "no-store",
+      signal: AbortSignal.timeout(10000),
+    });
+
+    const data = await response.json().catch(() => null);
+    if (!response.ok || !data || !Array.isArray(data.products)) {
+      console.error("Product service returned an invalid response:", response.status);
+      return NextResponse.json(
+        { error: "The product catalogue is temporarily unavailable." },
+        { status: response.status >= 400 && response.status < 500 ? response.status : 503 }
+      );
     }
 
-    await connectToDatabase();
-    const categoryFilter = category as typeof CATEGORIES[number] | null;
-    const filter = categoryFilter ? { category: categoryFilter } : {};
-    const products = await Product.find(filter).sort({ createdAt: -1 }).lean();
-    return NextResponse.json({
-      products: products.map((product) => ({
-        id: String(product._id),
-        name: product.name,
-        category: product.category,
-        price: product.price,
-        tag: product.tag,
-        image: product.image,
-        desc: product.desc,
-        shape: product.shape,
-        duration: product.duration,
-        lensType: product.lensType,
-      })),
-    }, { headers: { "Cache-Control": "no-store" } });
+    return NextResponse.json(
+      { products: data.products },
+      { headers: { "Cache-Control": "no-store" } }
+    );
   } catch (error) {
-    console.error("GET storefront products error:", error);
-    return NextResponse.json({ error: "Unable to load products." }, { status: 503 });
+    console.error("Unable to reach product service:", error);
+    return NextResponse.json(
+      { error: "The product catalogue is temporarily unavailable." },
+      { status: 503 }
+    );
   }
 }

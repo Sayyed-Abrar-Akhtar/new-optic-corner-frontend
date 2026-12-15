@@ -13,46 +13,7 @@ import {
   Info,
 } from "lucide-react";
 import { Product, CartItem } from "@/types";
-
-// Featured Product list (matching original prices & styles)
-const featuredProducts: Product[] = [
-  {
-    id: "sunglasses-1",
-    name: "Classic Sunglasses",
-    category: "sunglasses",
-    price: 850,
-    tag: "newin",
-    image: "🕶️",
-    desc: "UV protected premium finish",
-  },
-  {
-    id: "power-glasses-1",
-    name: "Acetate Power Frame",
-    category: "powerglasses",
-    price: 850,
-    tag: "newin",
-    image: "👓",
-    desc: "Lightweight flexible arms",
-  },
-  {
-    id: "sunglasses-2",
-    name: "Fancy Sunglasses",
-    category: "sunglasses",
-    price: 975,
-    tag: "hot",
-    image: "🕶️",
-    desc: "Stylish oversized design",
-  },
-  {
-    id: "sunglasses-3",
-    name: "Latest Fancy Sunglasses",
-    category: "sunglasses",
-    price: 775,
-    tag: "newin",
-    image: "🕶️",
-    desc: "Fashionable unisex look",
-  },
-];
+import { useStoreProducts } from "@/lib/use-store-products";
 
 const categoryList = [
   {
@@ -97,6 +58,8 @@ const frameShapes = [
 ];
 
 export default function HomePage() {
+  const featuredProducts = useStoreProducts("").slice(0, 4);
+
   const addToCart = (product: Product) => {
     try {
       const stored = localStorage.getItem("noc_cart");
@@ -259,9 +222,11 @@ export default function HomePage() {
               <div className="p-4 space-y-3">
                 {/* Image Mockup */}
                 <div className="bg-slate-100 dark:bg-slate-800 rounded-xl aspect-square flex items-center justify-center relative overflow-hidden group-hover:bg-slate-200 dark:group-hover:bg-slate-750 transition-colors">
-                  <span className="text-6xl select-none group-hover:scale-110 transition-transform duration-300">
-                    {prod.image}
-                  </span>
+                  <>{prod.image && (prod.image.startsWith("http") || prod.image.startsWith("/")) ? (
+                    <img src={prod.image} alt={prod.name} className="w-full h-full object-contain p-4" loading="lazy" />
+                  ) : (
+                    <span className="text-6xl select-none group-hover:scale-110 transition-transform duration-300">{prod.image || "👓"}</span>
+                  )}</>
                   {prod.tag && (
                     <span className="absolute top-2.5 left-2.5 bg-rose-600 text-white font-bold text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full shadow-sm">
                       {prod.tag}
