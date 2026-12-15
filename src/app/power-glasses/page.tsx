@@ -49,6 +49,15 @@ export default function PowerGlassesPage() {
         </p>
       </div>
 
+      <div className="grid overflow-hidden rounded-[1.8rem] border border-[#E1E9E4] bg-white shadow-sm md:grid-cols-[1fr_0.85fr]">
+        <div className="flex flex-col justify-center p-7 sm:p-10">
+          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#278783]">New Optic Corner collection</p>
+          <h2 className="mt-3 max-w-md text-2xl font-semibold tracking-tight text-[#15394A] sm:text-3xl">Frames that fit your vision</h2>
+          <p className="mt-3 max-w-md text-sm leading-7 text-[#718185]">Browse the collection, compare available styles and choose an option that suits your everyday needs.</p>
+        </div>
+        <img src="/images/category-power-glasses.svg" alt="Prescription eyeglass frames" className="aspect-[16/9] h-full w-full bg-[#EAF1EE] object-cover md:aspect-auto" />
+      </div>
+
       {/* Filter Controls */}
       <div className="flex flex-wrap items-center gap-4 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-gray-100 dark:border-slate-800 shadow-sm">
         <span className="text-xs font-extrabold uppercase text-slate-400 flex items-center space-x-1">
@@ -86,11 +95,7 @@ export default function PowerGlassesPage() {
             >
               <div className="p-6 space-y-4">
                 <div className="bg-slate-100 dark:bg-slate-800 rounded-xl aspect-square flex items-center justify-center relative overflow-hidden group-hover:bg-slate-200 dark:group-hover:bg-slate-750 transition-colors">
-                  <>{prod.image && (prod.image.startsWith("http") || prod.image.startsWith("/")) ? (
-                    <img src={prod.image} alt={prod.name} className="w-full h-full object-contain p-4" loading="lazy" />
-                  ) : (
-                    <span className="text-8xl select-none group-hover:scale-110 transition-transform duration-300">{prod.image || "👓"}</span>
-                  )}</>
+                  <img src={prod.image && (prod.image.startsWith("http") || prod.image.startsWith("/")) ? prod.image : "/images/category-power-glasses.svg"} alt={prod.name} className="h-full w-full object-contain p-4 transition-transform duration-500 group-hover:scale-[1.04]" loading="lazy" />
                   {prod.tag && (
                     <span className="absolute top-3 left-3 bg-blue-600 text-white font-bold text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full shadow-sm">
                       {prod.tag}
