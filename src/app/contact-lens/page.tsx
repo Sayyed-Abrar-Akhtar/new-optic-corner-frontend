@@ -7,7 +7,7 @@ import { useStoreProducts } from "@/lib/use-store-products";
 
 export default function ContactLensPage() {
   const managedProducts = useStoreProducts("contactlens");
-  const availableProducts = [...contactLensCatalog, ...managedProducts.filter((managed) => !contactLensCatalog.some((local) => local.id === managed.id))];
+  const availableProducts = managedProducts;
   const [filterDuration, setFilterDuration] = useState("All");
 
   const filteredProducts = availableProducts.filter((prod) => {
