@@ -81,7 +81,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={geistSans.variable + " " + geistMono.variable + " h-full antialiased"}>
+    <html lang="en" className={geistSans.variable + " " + geistMono.variable + " h-full antialiased"} suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try { var t = localStorage.getItem("noc_theme"); var d = t === "dark" || (t !== "light" && matchMedia("(prefers-color-scheme: dark)").matches); document.documentElement.classList.toggle("dark", d); document.documentElement.dataset.theme = d ? "dark" : "light"; document.documentElement.style.colorScheme = d ? "dark" : "light"; } catch (_) {}`,
+          }}
+        />
+      </head>
       <body className="noc-page min-h-full flex flex-col">
         <script
           type="application/ld+json"
