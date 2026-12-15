@@ -5,46 +5,6 @@ import { Sparkles, CheckCircle2, ShieldCheck, Filter } from "lucide-react";
 import { Product, CartItem } from "@/types";
 import { useStoreProducts } from "@/lib/use-store-products";
 
-// Product catalog specific to Contact Lens
-const contactLensCatalog: Product[] = [
-  {
-    id: "contact-1",
-    name: "Standard Hydrating Contact Lens (Monthly)",
-    price: 1800,
-    tag: "popular",
-    image: "👁️",
-    duration: "Monthly Disposable",
-    desc: "Provides comfortable oxygen permeability and moisture retention. Suitable for extended computer use and dry environment protection.",
-  },
-  {
-    id: "contact-2",
-    name: "Premium Daily Soft Lenses (30 Pack)",
-    price: 3200,
-    tag: "premium",
-    image: "👁️",
-    duration: "Daily Disposable",
-    desc: "Hygienic daily single-use lens with thin edges for seamless comfort. Zero maintenance needed.",
-  },
-  {
-    id: "contact-3",
-    name: "Cosmetic Color Contact Lenses (Yearly)",
-    price: 2400,
-    tag: "fashion",
-    image: "👁️",
-    duration: "Yearly Disposable",
-    desc: "Enhance or change your natural eye color with FDA approved breathable soft hydrogel lenses. Available in gray, hazel, blue and brown.",
-  },
-  {
-    id: "contact-4",
-    name: "Multifocal Premium Lenses (6 Pack)",
-    price: 4500,
-    tag: "specialty",
-    image: "👁️",
-    duration: "Monthly Disposable",
-    desc: "Specially engineered focal gradients to view near, intermediate, and distance objects perfectly.",
-  },
-];
-
 export default function ContactLensPage() {
   const managedProducts = useStoreProducts("contactlens");
   const availableProducts = [...contactLensCatalog, ...managedProducts.filter((managed) => !contactLensCatalog.some((local) => local.id === managed.id))];
