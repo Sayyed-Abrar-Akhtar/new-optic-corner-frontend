@@ -288,7 +288,7 @@ export default function CartPage() {
                     <button
                       type="button"
                       onClick={() => updateQuantity(item.id, -1)}
-                      className="p-2 hover:bg-[var(--noc-surface-muted)] :bg-[var(--noc-brand)] transition-colors cursor-pointer"
+                      className="p-2 hover:bg-[var(--noc-surface-muted)] transition-colors cursor-pointer"
                     >
                       <Minus className="w-3.5 h-3.5" />
                     </button>
@@ -296,7 +296,7 @@ export default function CartPage() {
                     <button
                       type="button"
                       onClick={() => updateQuantity(item.id, 1)}
-                      className="p-2 hover:bg-[var(--noc-surface-muted)] :bg-[var(--noc-brand)] transition-colors cursor-pointer"
+                      className="p-2 hover:bg-[var(--noc-surface-muted)] transition-colors cursor-pointer"
                     >
                       <Plus className="w-3.5 h-3.5" />
                     </button>
@@ -304,7 +304,7 @@ export default function CartPage() {
                   <button
                     type="button"
                     onClick={() => removeItem(item.id)}
-                    className="text-red-500 hover:text-red-600 p-2 rounded-lg hover:bg-red-50 :bg-red-950/20 transition-all cursor-pointer"
+                    className="text-red-500 hover:text-red-600 p-2 rounded-lg hover:bg-red-50 transition-all cursor-pointer"
                     aria-label="Remove item"
                   >
                     <Trash2 className="w-4 h-4" />
@@ -350,7 +350,7 @@ export default function CartPage() {
                     className={`p-3.5 rounded-xl border text-center transition-all cursor-pointer flex flex-col items-center justify-center space-y-1 ${
                       prescriptionMethod === tab.key
                         ? "border-blue-600 bg-blue-50/40 text-blue-700    font-bold"
-                        : "border-gray-150 bg-[var(--noc-surface-muted)]/50 hover:bg-[var(--noc-surface-muted)]   :bg-[var(--noc-brand)] text-[var(--noc-ink-soft)]  text-xs"
+                        : "border-gray-150 bg-[var(--noc-surface-muted)]/50 hover:bg-[var(--noc-surface-muted)] text-[var(--noc-ink-soft)]  text-xs"
                     }`}
                   >
                     <span className="text-xs font-bold leading-none">{tab.label}</span>
