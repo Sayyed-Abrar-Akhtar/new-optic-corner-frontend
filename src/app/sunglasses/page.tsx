@@ -51,6 +51,15 @@ export default function SunglassesPage() {
         </p>
       </div>
 
+      <div className="grid overflow-hidden rounded-[1.8rem] border border-[#E1E9E4] bg-white shadow-sm md:grid-cols-[1fr_0.85fr]">
+        <div className="flex flex-col justify-center p-7 sm:p-10">
+          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#278783]">New Optic Corner collection</p>
+          <h2 className="mt-3 max-w-md text-2xl font-semibold tracking-tight text-[#15394A] sm:text-3xl">Sunglasses for every day</h2>
+          <p className="mt-3 max-w-md text-sm leading-7 text-[#718185]">Browse the collection, compare available styles and choose an option that suits your everyday needs.</p>
+        </div>
+        <img src="/images/category-sunglasses.svg" alt="Sunglasses collection" className="aspect-[16/9] h-full w-full bg-[#EAF1EE] object-cover md:aspect-auto" />
+      </div>
+
       {/* Filter Controls */}
       <div className="flex flex-wrap items-center gap-4 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-gray-100 dark:border-slate-800 shadow-sm">
         <span className="text-xs font-extrabold uppercase text-slate-400 flex items-center space-x-1">
