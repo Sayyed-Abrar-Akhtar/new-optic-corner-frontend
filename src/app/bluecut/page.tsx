@@ -42,6 +42,8 @@ export default function BluecutPage() {
         </p>
       </div>
 
+      <div className="grid overflow-hidden rounded-[1.8rem] border border-[#E1E9E4] bg-white shadow-sm md:grid-cols-[1fr_0.85fr]"><div className="flex flex-col justify-center p-7 sm:p-10"><p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#278783]">New Optic Corner collection</p><h2 className="mt-3 max-w-md text-2xl font-semibold tracking-tight text-[#15394A] sm:text-3xl">Explore bluecut lens options</h2><p className="mt-3 max-w-md text-sm leading-7 text-[#718185]">Browse the collection, compare available styles and choose an option that suits your everyday needs.</p></div><img src="/images/category-bluecut.svg" alt="Bluecut lens collection" className="aspect-[16/9] h-full w-full bg-[#EAF1EE] object-cover md:aspect-auto" /></div>
+
       {/* Products Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
         {availableProducts.map((prod) => (
