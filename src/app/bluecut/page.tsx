@@ -7,7 +7,7 @@ import { Product, CartItem } from "@/types";
 
 export default function BluecutPage() {
   const managedProducts = useStoreProducts("bluecut");
-  const availableProducts = [...bluecutCatalog, ...managedProducts.filter((managed) => !bluecutCatalog.some((local) => local.id === managed.id))];
+  const availableProducts = managedProducts;
   const addToCart = (product: Product) => {
     try {
       const stored = localStorage.getItem("noc_cart");
