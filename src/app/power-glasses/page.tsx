@@ -5,64 +5,6 @@ import { Sparkles, ShieldAlert, Filter } from "lucide-react";
 import { Product, CartItem } from "@/types";
 import { useStoreProducts } from "@/lib/use-store-products";
 
-// Product catalog specific to Power Glasses
-const powerGlassesCatalog: Product[] = [
-  {
-    id: "power-1",
-    name: "Classic Acetate Frame",
-    price: 850,
-    tag: "newin",
-    image: "👓",
-    shape: "Rectangle",
-    desc: "Sturdy acetate polymer structure. Lightweight construction suitable for everyday prescription lenses.",
-  },
-  {
-    id: "power-2",
-    name: "Retro Circular Frame",
-    price: 950,
-    tag: "popular",
-    image: "👓",
-    shape: "Round Eye",
-    desc: "Elegant round wireframe aesthetic providing a vintage intellectual profile.",
-  },
-  {
-    id: "power-3",
-    name: "Unisex Wayfarer Frame",
-    price: 890,
-    tag: "newin",
-    image: "👓",
-    shape: "Wayfarer",
-    desc: "Thick retro rims with sturdy hinges, universally fits most face structures beautifully.",
-  },
-  {
-    id: "power-4",
-    name: "Modern Cat-Eye Frame",
-    price: 1100,
-    tag: "premium",
-    image: "👓",
-    shape: "Cat Eye",
-    desc: "Fashionable flared temples adding a chic, confident look to your style.",
-  },
-  {
-    id: "power-5",
-    name: "Classic Oval Steel Frame",
-    price: 790,
-    tag: "budget",
-    image: "👓",
-    shape: "Oval",
-    desc: "Lightweight, simple and elegant oval steel borders. Gentle silicone nose pads included.",
-  },
-  {
-    id: "power-6",
-    name: "Clubmaster Dual Tone Frame",
-    price: 1250,
-    tag: "hot",
-    image: "👓",
-    shape: "Clubmaster",
-    desc: "Statement browline design combining premium acetate and steel for optimal sturdiness.",
-  },
-];
-
 export default function PowerGlassesPage() {
   const managedProducts = useStoreProducts("powerglasses");
   const availableProducts = [...powerGlassesCatalog, ...managedProducts.filter((managed) => !powerGlassesCatalog.some((local) => local.id === managed.id))];
