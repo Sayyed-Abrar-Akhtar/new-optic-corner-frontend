@@ -5,34 +5,6 @@ import { useStoreProducts } from "@/lib/use-store-products";
 import { Sparkles, HelpCircle, ShieldCheck } from "lucide-react";
 import { Product, CartItem } from "@/types";
 
-// Product catalog specific to Bluecut
-const bluecutCatalog: Product[] = [
-  {
-    id: "bluecut-1",
-    name: "Classic Bluecut Eyeglasses",
-    price: 1250,
-    tag: "popular",
-    image: "💻",
-    desc: "Blocks up to 99% of high-energy blue violet rays emitted by smartphones, laptops, and tablets. Reduces ocular strain completely.",
-  },
-  {
-    id: "bluecut-2",
-    name: "Premium Super-Hydrophobic Bluecut Lenses",
-    price: 1950,
-    tag: "premium",
-    image: "💻",
-    desc: "Premium bluecut protective lenses with super-hydrophobic, anti-dust, anti-scratch and anti-reflective double coat finishes.",
-  },
-  {
-    id: "bluecut-3",
-    name: "Photochromic Transition Bluecut Glasses",
-    price: 2400,
-    tag: "bestseller",
-    image: "🕶️",
-    desc: "A true hybrid. Remains completely clear indoors while blocking blue light, and transitions rapidly into a dark UV sunglass outdoors.",
-  },
-];
-
 export default function BluecutPage() {
   const managedProducts = useStoreProducts("bluecut");
   const availableProducts = [...bluecutCatalog, ...managedProducts.filter((managed) => !bluecutCatalog.some((local) => local.id === managed.id))];
