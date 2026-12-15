@@ -94,3 +94,45 @@ button:disabled { cursor: not-allowed; opacity: 0.58; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+
+/* Explicit dark theme. The theme switch sets .dark on the document root. */
+:root.dark {
+  color-scheme: dark;
+  --noc-canvas: #102a33;
+  --noc-surface: #183640;
+  --noc-surface-muted: #203f49;
+  --noc-surface-raised: #244751;
+  --noc-ink: #f2f7f5;
+  --noc-ink-soft: #d3e1dc;
+  --noc-muted: #b3c7c1;
+  --noc-border: #365660;
+  --noc-border-strong: #55737b;
+  --noc-brand: #53aaa0;
+  --noc-brand-hover: #70bdb3;
+  --noc-brand-contrast: #102a33;
+  --noc-accent: #f08b7d;
+  --noc-success: #6ed6a2;
+  --noc-warning: #f4bd75;
+  --noc-danger: #ff938b;
+  --noc-focus: #8bd8cf;
+  --noc-shadow-card: 0 8px 28px -18px rgb(0 0 0 / 55%);
+}
+:root.dark html, :root.dark body { background: var(--noc-canvas); color: var(--noc-ink); }
+:root.dark .noc-page { background: var(--noc-canvas); color: var(--noc-ink); }
+:root.dark .noc-surface { background: var(--noc-surface); color: var(--noc-ink); border-color: var(--noc-border); }
+:root.dark .noc-surface-muted { background: var(--noc-surface-muted); color: var(--noc-ink); border-color: var(--noc-border); }
+:root.dark .noc-text-muted { color: var(--noc-muted); }
+:root.dark .noc-field { background: var(--noc-surface); color: var(--noc-ink); border-color: var(--noc-border-strong); }
+:root.dark .noc-button-primary { background: var(--noc-brand); color: var(--noc-brand-contrast); }
+:root.dark .noc-filter { background: var(--noc-surface-muted); color: var(--noc-ink-soft); border-color: var(--noc-border); }
+:root.dark .noc-filter[aria-pressed="true"], :root.dark .noc-filter[data-active="true"] { background: var(--noc-brand); color: var(--noc-brand-contrast); }
+
+/* Compatibility layer for legacy Tailwind color utilities while pages migrate to tokens. */
+:root.dark .bg-white, :root.dark .bg-slate-50, :root.dark .bg-gray-50 { background-color: var(--noc-surface) !important; }
+:root.dark .bg-slate-100, :root.dark .bg-gray-100, :root.dark .bg-[#FBFCFA], :root.dark .bg-[#F2F8F5] { background-color: var(--noc-surface-muted) !important; }
+:root.dark .text-slate-900, :root.dark .text-slate-800, :root.dark .text-gray-900, :root.dark .text-gray-800 { color: var(--noc-ink) !important; }
+:root.dark .text-slate-700, :root.dark .text-slate-600, :root.dark .text-gray-700, :root.dark .text-gray-600, :root.dark .text-[#526A70], :root.dark .text-[#173D4B] { color: var(--noc-ink-soft) !important; }
+:root.dark .border-slate-100, :root.dark .border-slate-200, :root.dark .border-gray-200, :root.dark .border-[#E4EBE7], :root.dark .border-[#DCE7E2] { border-color: var(--noc-border) !important; }
+:root.dark input, :root.dark select, :root.dark textarea { background-color: var(--noc-surface) !important; color: var(--noc-ink) !important; border-color: var(--noc-border-strong) !important; }
+:root.dark input::placeholder, :root.dark textarea::placeholder { color: var(--noc-muted) !important; opacity: 1; }
