@@ -15,11 +15,21 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "New Optic Corner - Premium Eyewear & Prescription Glasses Online Nepal",
-  description: "Buy latest high-quality Sunglasses, Power Glasses, Contact Lenses, Bluecut lenses, and optical frames in Nepal at factory direct prices with free prescription lens customization.",
+  title: {
+    default: "New Optic Corner | Eyewear & Optical Store in Nepal",
+    template: "%s | New Optic Corner",
+  },
+  description: "Explore sunglasses, prescription frames, bluecut lenses and contact lenses at New Optic Corner. Browse optical essentials in Nepal and contact us for order support.",
   metadataBase: new URL("https://www.newopticcorner.com.np"),
   alternates: {
     canonical: "/",
+  },
+  icons: {
+    icon: [
+      { url: "/brand/noc-mark.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "any" },
+    ],
+    apple: [{ url: "/brand/noc-mark.svg", type: "image/svg+xml" }],
   },
   keywords: [
     "New Optic Corner",
@@ -31,12 +41,19 @@ export const metadata: Metadata = {
     "Optical shop near me",
   ],
   openGraph: {
-    title: "New Optic Corner - Premium Eyewear & Prescription Glasses",
-    description: "Factory direct high-quality optical frames, prescription lenses, custom sunglasses and premium contact lenses in Nepal.",
+    title: "New Optic Corner | Eyewear & Optical Store in Nepal",
+    description: "See clearly. Look confidently. Explore sunglasses, prescription frames, bluecut lenses and contact lenses.",
     url: "https://www.newopticcorner.com.np",
     siteName: "New Optic Corner",
     locale: "en_NP",
     type: "website",
+    images: [{ url: "/images/noc-social-card.svg", width: 1200, height: 630, alt: "New Optic Corner — eyewear and optical essentials in Nepal" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "New Optic Corner | Eyewear & Optical Store in Nepal",
+    description: "See clearly. Look confidently. Explore eyewear at New Optic Corner.",
+    images: ["/images/noc-social-card.svg"],
   },
 };
 
@@ -46,6 +63,7 @@ const organizationJsonLd = {
   "@id": "https://www.newopticcorner.com.np/#organization",
   name: "New Optic Corner",
   url: "https://www.newopticcorner.com.np",
+  logo: "https://www.newopticcorner.com.np/brand/noc-mark.svg",
 };
 
 const websiteJsonLd = {
@@ -63,11 +81,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+    <html lang="en" className={geistSans.variable + " " + geistMono.variable + " h-full antialiased"}>
+      <body className="min-h-full flex flex-col bg-[#F7F8F5] text-[#142D3B]">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
