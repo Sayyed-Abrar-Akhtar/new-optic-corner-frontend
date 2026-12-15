@@ -7,7 +7,7 @@ import { useStoreProducts } from "@/lib/use-store-products";
 
 export default function SunglassesPage() {
   const managedProducts = useStoreProducts("sunglasses");
-  const availableProducts = [...sunglassesCatalog, ...managedProducts.filter((managed) => !sunglassesCatalog.some((local) => local.id === managed.id))];
+  const availableProducts = managedProducts;
   const [filterType, setFilterType] = useState("All");
 
   const filteredProducts = availableProducts.filter((prod) => {
