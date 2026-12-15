@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 /* NOC design system: change these tokens to restyle both applications. */
 
@@ -130,7 +131,7 @@ button:disabled { cursor: not-allowed; opacity: 0.58; }
 
 /* Compatibility layer for legacy Tailwind color utilities while pages migrate to tokens. */
 :root.dark .bg-white, :root.dark .bg-slate-50, :root.dark .bg-gray-50 { background-color: var(--noc-surface) !important; }
-:root.dark .bg-slate-100, :root.dark .bg-gray-100, :root.dark .bg-[#FBFCFA], :root.dark .bg-[#F2F8F5] { background-color: var(--noc-surface-muted) !important; }
+:root.dark .bg-slate-100, :root.dark .bg-gray-100, :root.dark [class~="bg-[#FBFCFA]"], :root.dark [class~="bg-[#F2F8F5]"] { background-color: var(--noc-surface-muted) !important; }
 :root.dark .text-slate-900, :root.dark .text-slate-800, :root.dark .text-gray-900, :root.dark .text-gray-800 { color: var(--noc-ink) !important; }
 :root.dark .text-slate-700, :root.dark .text-slate-600, :root.dark .text-gray-700, :root.dark .text-gray-600, :root.dark .text-[#526A70], :root.dark .text-[#173D4B] { color: var(--noc-ink-soft) !important; }
 :root.dark .border-slate-100, :root.dark .border-slate-200, :root.dark .border-gray-200, :root.dark .border-[#E4EBE7], :root.dark .border-[#DCE7E2] { border-color: var(--noc-border) !important; }
