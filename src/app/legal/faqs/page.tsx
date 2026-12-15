@@ -28,12 +28,12 @@ export default function FAQsPage() {
   return (
     <div className="max-w-4xl mx-auto px-4 py-16 sm:px-6 lg:px-8 space-y-12">
       <div className="space-y-4 text-center">
-        <div className="inline-flex items-center space-x-1.5 text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
+        <div className="inline-flex items-center space-x-1.5 text-xs font-bold uppercase tracking-widest text-[var(--noc-brand)]">
           <Sparkles className="w-3.5 h-3.5" />
           <span>Instant Answers</span>
         </div>
         <h1 className="text-4xl font-extrabold tracking-tight">Frequently Asked Questions (FAQs)</h1>
-        <p className="text-slate-500 max-w-xl mx-auto text-sm leading-relaxed">
+        <p className="text-[var(--noc-muted)] max-w-xl mx-auto text-sm leading-relaxed">
           Got questions about prescription customization, delivery timelines, or payment methods? Find quick clarifications below.
         </p>
       </div>
@@ -42,13 +42,13 @@ export default function FAQsPage() {
         {faqs.map((faq, idx) => (
           <div
             key={idx}
-            className="bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 p-6 rounded-2xl space-y-2.5 shadow-sm"
+            className="noc-surface p-6 space-y-2.5"
           >
-            <h3 className="font-extrabold text-base text-slate-950 dark:text-slate-50 flex items-start space-x-2">
+            <h3 className="font-extrabold text-base text-[var(--noc-ink)] flex items-start space-x-2">
               <HelpCircle className="w-5 h-5 text-blue-500 shrink-0 mt-0.5" />
               <span>{faq.q}</span>
             </h3>
-            <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed pl-7">
+            <p className="text-sm text-[var(--noc-ink-soft)] leading-relaxed pl-7">
               {faq.a}
             </p>
           </div>
