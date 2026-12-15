@@ -72,7 +72,7 @@ export default function ContactLensPage() {
               className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
                 filterDuration === duration
                   ? "bg-blue-600 text-white shadow-sm"
-                  : "bg-[var(--noc-surface-muted)]  text-[var(--noc-ink)]  hover:bg-slate-250 :bg-[var(--noc-brand)]"
+                  : "bg-[var(--noc-surface-muted)]  text-[var(--noc-ink)]  hover:bg-[var(--noc-surface-muted)]"
               }`}
             >
               {duration}
@@ -94,7 +94,7 @@ export default function ContactLensPage() {
               className="bg-[var(--noc-surface)]  rounded-2xl border border-[var(--noc-border)]  overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col justify-between group"
             >
               <div className="p-6 space-y-4">
-                <div className="bg-[var(--noc-surface-muted)]  rounded-xl aspect-square flex items-center justify-center relative overflow-hidden group-hover:bg-[var(--noc-surface-muted)] :bg-slate-750 transition-colors">
+                <div className="bg-[var(--noc-surface-muted)]  rounded-xl aspect-square flex items-center justify-center relative overflow-hidden group-hover:bg-[var(--noc-surface-muted)] transition-colors">
                   <img src={prod.image && (prod.image.startsWith("http") || prod.image.startsWith("/")) ? prod.image : "/images/category-contact-lens.svg"} alt={prod.name} className="h-full w-full object-contain p-4 transition-transform duration-500 group-hover:scale-[1.04]" loading="lazy" />
                   {prod.tag && (
                     <span className="absolute top-3 left-3 bg-indigo-600 text-white font-bold text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full shadow-sm">
@@ -123,7 +123,7 @@ export default function ContactLensPage() {
                 </div>
                 <button
                   onClick={() => addToCart(prod)}
-                  className="bg-[var(--noc-brand)] hover:bg-[var(--noc-brand)]  :bg-[var(--noc-brand)] text-white font-bold text-xs py-2.5 px-4 rounded-xl transition-colors cursor-pointer"
+                  className="bg-[var(--noc-brand)] hover:bg-[var(--noc-brand)] text-white font-bold text-xs py-2.5 px-4 rounded-xl transition-colors cursor-pointer"
                 >
                   Add to Cart
                 </button>
