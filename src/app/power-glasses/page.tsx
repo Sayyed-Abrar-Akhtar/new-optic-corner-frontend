@@ -7,7 +7,7 @@ import { useStoreProducts } from "@/lib/use-store-products";
 
 export default function PowerGlassesPage() {
   const managedProducts = useStoreProducts("powerglasses");
-  const availableProducts = [...powerGlassesCatalog, ...managedProducts.filter((managed) => !powerGlassesCatalog.some((local) => local.id === managed.id))];
+  const availableProducts = managedProducts;
   const [filterShape, setFilterShape] = useState("All");
 
   const filteredProducts = availableProducts.filter((prod) => {
